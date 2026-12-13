@@ -62,7 +62,8 @@ try {
   assert.deepEqual(await page.locator('.project-card:visible h3').allTextContents(),['CiteCheck']);
   await visit('/en/achievements/');
   await page.locator('#achievement-status').selectOption('Finalist');
-  assert.equal(await page.locator('[data-achievement]:visible').count(),1);
+  assert.deepEqual(await page.locator('[data-achievement]:visible h2').allTextContents(),['2026 NextWave AI Legal Hackathon · CiteCheck','HandoffLock']);
+  assert.ok((await page.locator('[data-achievement]:visible p').allTextContents()).every(text=>text.includes('has yet to compete')));
   await page.locator('.language').click();
   await page.waitForURL('**/zh-tw/achievements/');
   await visit('/');
