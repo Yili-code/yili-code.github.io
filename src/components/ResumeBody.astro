@@ -39,23 +39,32 @@ const t=(en:string,zh:string)=>localize([en,zh],lang);
 </div>
 
 <style>
-  .resume-sheet { max-width: 790px; }
-  .resume-sheet section + section { margin-top: 21px; }
-  .resume-sheet h2 { margin: 0 0 8px; font-size: 1.08em; font-weight: 760; padding-bottom: 5px; border-bottom: 1px solid var(--line, #bbb); }
-  .resume-sheet h3 { margin: 0; font-size: 1em; font-weight: 750; }
-  .resume-sheet ul { list-style: disc; padding-inline-start: 1.2em; margin: 3px 0 0; }
-  .resume-sheet li + li { margin-top: 2px; }
+  .resume-sheet { max-width: 720px; line-height: 1.7; }
+  .resume-sheet section + section { margin-top: clamp(34px, 5vw, 50px); }
+  .resume-sheet h2 { margin: 0 0 14px; font-size: 1.18em; font-weight: 740; padding-bottom: 8px; border-bottom: 1px solid var(--line, #bbb); }
+  .resume-sheet h3 { margin: 0; font-size: 1.04em; font-weight: 730; }
+  .resume-sheet ul { list-style: disc; padding-inline-start: 1.2em; margin: 8px 0 0; }
+  .resume-sheet li + li { margin-top: 6px; }
   .resume-sheet p, .resume-sheet dl, .resume-sheet dd { margin: 0; }
-  .resume-sheet dt, .resume-sheet dd { display: inline; }
-  .resume-sheet dt { font-weight: 690; margin-inline-end: .6em; }
+  .resume-sheet dl > div + div { margin-top: 8px; }
+  .resume-sheet dt { font-weight: 690; }
   .resume-sheet a { text-decoration: underline; text-underline-offset: .18em; }
-  .resume-sheet small { color: var(--muted, #454950); font-size: .78em; font-weight: 500; margin-inline-start: .4em; }
-  .resume-entry + .resume-entry { margin-top: 11px; }
-  .resume-achievements span { margin-inline-start: .55em; color: var(--muted, #454950); }
+  .resume-sheet small { display: block; color: var(--muted, #454950); font-size: .83em; font-weight: 500; }
+  .resume-entry + .resume-entry { margin-top: 23px; }
+  .resume-achievements span { display: block; color: var(--muted, #454950); }
+  .resume-achievements li + li { margin-top: 12px; }
   @media print {
-    .resume-sheet section + section { margin-top: 9pt; }
-    .resume-sheet h2 { padding-bottom: 2pt; margin-bottom: 4pt; }
-    .resume-entry + .resume-entry { margin-top: 6pt; }
+    .resume-sheet { line-height: 1.44; }
+    .resume-sheet section + section { margin-top: 15pt; }
+    .resume-sheet h2 { padding-bottom: 3pt; margin-bottom: 6pt; }
+    .resume-sheet h3 { font-size: 1em; }
+    .resume-sheet small { font-size: .78em; }
+    .resume-sheet ul { margin-top: 4pt; }
+    .resume-sheet li + li, .resume-sheet dl > div + div { margin-top: 3pt; }
+    .resume-entry + .resume-entry { margin-top: 9pt; }
     .resume-entry, .resume-achievements li { break-inside: avoid; }
+    .resume-achievements span { display: inline; margin-inline-start: .6em; }
+    .resume-sheet dt, .resume-sheet dd { display: inline; }
+    .resume-sheet dt { margin-inline-end: .6em; }
   }
 </style>
