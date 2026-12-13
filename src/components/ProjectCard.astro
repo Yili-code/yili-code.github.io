@@ -5,7 +5,7 @@ const {project,lang}=Astro.props;
 const category=categories.find(([value])=>value===project.category)!;
 const status=statuses.find(([value])=>value===project.status)!;
 ---
-<article class="project-card" data-category={project.category}>
+<article class="project-card">
   <a class="project-link" href={'/'+lang+'/projects/'+project.slug+'/'} aria-label={project.name}>
     {project.image && <div class:list={['project-visual',project.slug]}>
       <img src={'/images/'+project.image} alt={localize(project.alt!,lang)} loading="lazy" decoding="async" />
