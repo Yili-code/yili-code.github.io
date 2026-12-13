@@ -129,7 +129,33 @@ export const projects: Project[] = [
   },
 ];
 export const featuredProjects = projects.filter(({slug}) => ['welfarebridge', 'crypto-flash', 'roleweave', 'citechecker'].includes(slug));
-export const resumeProjects = projects.filter(({slug}) => ['welfarebridge', 'crypto-flash', 'mnemosyne', 'promptkeep'].includes(slug));
+export const resumeProjects: { project: Project; bullets: Bilingual[] }[] = [
+  {
+    project: projects.find(({slug}) => slug === 'welfarebridge')!,
+    bullets: [
+      ['Built the initial profile and benefit guidance flow with the team, linking preliminary eligibility matches back to official sources.', '與團隊完成初版個人資料與福利引導流程，讓使用者能從初步資格媒合結果回查官方公告。'],
+      ['Contributed questionnaire schemas, assistant search, and recommendation verification.', '提交問卷資料結構、助理搜尋與推薦驗證的相關改動。'],
+    ],
+  },
+  {
+    project: projects.find(({slug}) => slug === 'crypto-flash')!,
+    bullets: [
+      ['Implemented asynchronous ingestion, bounded queues, and persistent deduplication for WebSocket and RSS feeds.', '為 WebSocket 與 RSS 來源實作非同步擷取、有上限的佇列與持久化去重。'],
+      ['Handled upstream failures and integrated Gemini with Telegram alerts and daily briefings.', '處理外部來源失敗情境，並串接 Gemini、Telegram 即時提醒與每日摘要。'],
+    ],
+  },
+  {
+    project: projects.find(({slug}) => slug === 'roleweave')!,
+    bullets: [
+      ['Published a volunteer scheduling prototype using OR-Tools CP-SAT to assign roles under staffing and eligibility constraints.', '公開使用 OR-Tools CP-SAT 的志工排班原型，依據人力需求與資格條件安排分工。'],
+      ['Documented synthetic scenarios for approved role splits and minimized reassignment after a withdrawal.', '以合成情境展示核准角色拆分，以及志工退出後如何盡量減少改派。'],
+    ],
+  },
+];
+export const resumeSkills: { label: Bilingual; tools: string }[] = [
+  {label: ['Languages and web', '程式語言與網頁'], tools: 'Python, TypeScript, JavaScript, FastAPI, Next.js'},
+  {label: ['Automation and optimization', '自動化與最佳化'], tools: 'Gemini API, Telegram Bot API, GitHub Actions, OR-Tools CP-SAT'},
+];
 export const projectRepository = ({repo}: Project) => 'https://github.com/'+(repo.includes('/') ? repo : 'Yili-code/'+repo);
 export const categories = [
   ['Civic tech', '公民科技'], ['Automation', '自動化'], ['Productivity', '生產力'], ['Optimization', '最佳化'], ['Open source', '開源貢獻'],
@@ -137,20 +163,23 @@ export const categories = [
 export const statuses = [
   ['Prototype', '原型'], ['Self-hosted', '自行部署'], ['Live demo', '線上展示'], ['Runnable', '可執行'], ['Pull request', '已提交 PR'],
 ] as const;
-export type Achievement = { name: Bilingual; status: Bilingual; description: Bilingual; url?: string };
+export type Achievement = { name: Bilingual; status: Bilingual; description: Bilingual; url?: string; featuredName?: string };
 export const achievements: Achievement[] = [
   {
+    featuredName: 'WelfareBridge',
     name: ['2026 InnoServe · WelfareBridge', '2026 InnoServe 資訊應用服務創新競賽 · WelfareBridge'],
     status: ['First place', '第一名'],
     description: ['First place in the Education Open Data category. I contributed the initial profile and benefit guidance flow for our team’s project.', '教育開放資料組第一名。我負責團隊作品的初版個人資料與補助引導流程。'],
     url: 'https://innoserveawards.tca.org.tw/award.aspx',
   },
   {
+    featuredName: 'CiteCheck',
     name: ['2026 NextWave AI Legal Hackathon · CiteCheck', '2026 NextWave AI 法創黑客松 · 法現問題（CiteCheck）'],
     status: ['Finalist', '決賽入圍'],
     description: ['The team qualified for the finals with its legal-brief citation checker. The team has yet to compete in the final round.', '團隊以 AI 書狀引用查證系統入圍決賽，目前尚未參加決賽。'],
   },
   {
+    featuredName: 'HandoffLock',
     name: ['HandoffLock', 'HandoffLock'],
     status: ['Finalist', '決賽入圍'],
     description: ['The team qualified for the finals and has yet to compete in the final round.', '團隊已入圍決賽，目前尚未參加決賽。'],
@@ -161,6 +190,7 @@ export const achievements: Achievement[] = [
     description: ['Our PreHire Evidence entry took part in the preliminary round.', '團隊以 PreHire Evidence 作品參加初賽。'],
   },
 ];
+export const selectedAchievements = achievements.filter(item => item.featuredName);
 export const airflow = {
   title: ['Apache Airflow · Task instance notes', 'Apache Airflow · 任務執行個體備註'] as Bilingual,
   summary: ['Opened a pull request to synchronize task instance notes after navigation in the Airflow interface. Review is ongoing.', '提交 Pull Request，讓 Airflow 介面在頁面切換後同步任務執行個體備註。目前仍在審查。'] as Bilingual,

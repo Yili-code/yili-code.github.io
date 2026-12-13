@@ -6,7 +6,7 @@ export default defineConfig({
   site: process.env.SITE_URL || 'https://yili-code.github.io',
   trailingSlash: 'always',
   integrations: [sitemap({
-    filter: (page) => new URL(page).pathname !== '/' && !/\/(404|resume\/print)\/?$/.test(page),
+    filter: (page) => new URL(page).pathname !== '/' && !/\/(404|achievements|resume\/print)\/?$/.test(page),
     i18n: { defaultLocale: 'en', locales: { en: 'en', 'zh-tw': 'zh-TW' } },
   })],
   vite: { plugins: [tailwind()] },

@@ -29,7 +29,7 @@ try {
   assert.equal(await page.locator('.hero-background').evaluate(node=>window.getComputedStyle(node).transform),'none');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.evaluate(()=>window.scrollTo(0,0));
-  const routes=['','projects/','achievements/','about/','resume/','connect/',...projects.map(project=>'projects/'+project.slug+'/')];
+  const routes=['','projects/','about/','resume/','connect/',...projects.map(project=>'projects/'+project.slug+'/')];
   for(const lang of ['en','zh-tw']) {
     for(const route of routes) {
       const path='/'+lang+'/'+route;
@@ -41,7 +41,7 @@ try {
       if(route==='projects/') assert.equal(await page.locator('.project-card').count(),projects.length);
       const links=await page.locator('a[href^="/"],img[src^="/"]').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')||node.getAttribute('src')));
       links.forEach(link=>paths.add(link));
-      if(['','projects/','achievements/','resume/','connect/','projects/welfarebridge/'].includes(route)) {
+      if(['','projects/','resume/','connect/','projects/welfarebridge/'].includes(route)) {
         for(const mode of ['light','dark']) {
           await page.evaluate(theme=>document.documentElement.dataset.theme=theme,mode);
           await page.addScriptTag({path:axe});
@@ -59,20 +59,22 @@ try {
   await visit('/en/projects/');
   await page.locator('[data-filter=category]').selectOption('Automation');
   assert.equal(await page.locator('.project-card:visible').count(),projects.filter(project=>project.category==='Automation').length);
-  await page.locator('[data-filter=status]').selectOption('Live demo');
+  assert.equal(await page.locator('[data-filter=status]').count(),0);
+  await page.locator('[data-search]').fill('a project that does not exist');
   assert.equal(await page.locator('.project-card:visible').count(),0);
-  await page.locator('[data-filter=status]').selectOption('');
   await page.locator('[data-search]').fill('News Agent RSS');
   assert.deepEqual(await page.locator('.project-card:visible h3').allTextContents(),['News Agent']);
   await visit('/zh-tw/projects/');
   await page.locator('[data-search]').fill('書狀');
   assert.deepEqual(await page.locator('.project-card:visible h3').allTextContents(),['CiteCheck']);
-  await visit('/en/achievements/');
-  await page.locator('#achievement-status').selectOption('Finalist');
-  assert.deepEqual(await page.locator('[data-achievement]:visible h2').allTextContents(),['2026 NextWave AI Legal Hackathon · CiteCheck','HandoffLock']);
-  assert.ok((await page.locator('[data-achievement]:visible p').allTextContents()).every(text=>text.includes('has yet to compete')));
-  await page.locator('.language').click();
-  await page.waitForURL('**/zh-tw/achievements/');
+  for(const lang of ['en','zh-tw']) {
+    await visit('/'+lang+'/achievements/');
+    await page.waitForURL('**/'+lang+'/#achievements');
+    assert.equal(await page.locator('#achievements .achievement-item').count(),5);
+    assert.equal(await page.locator('#achievement-status').count(),0);
+    assert.match(await page.locator('#achievements').innerText(),/CiteCheck/);
+    assert.match(await page.locator('#achievements').innerText(),/HandoffLock/);
+  }
   await visit('/');
   await page.waitForURL('**/zh-tw/');
   await page.locator('#theme').click();
@@ -101,7 +103,7 @@ try {
     for(const [name,route,width,height] of [
       ['home','/en/',1440,960],['mobile','/en/',390,844],
       ['projects','/en/projects/',1440,960],['case','/en/projects/welfarebridge/',1440,960],
-      ['achievements','/zh-tw/achievements/',1440,960],['connect','/zh-tw/connect/',390,844],
+      ['achievements','/zh-tw/#achievements',1440,960],['connect','/zh-tw/connect/',390,844],
     ]) {
       await page.setViewportSize({width,height});
       await visit(route);
