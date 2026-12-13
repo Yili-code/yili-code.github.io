@@ -14,8 +14,6 @@ env:
 jobs:
   check:
     runs-on: ubuntu-latest
-    outputs:
-      source: ${{ steps.pages.outputs.source }}
     timeout-minutes: 14
     steps:
       - uses: actions/checkout@v6
@@ -55,19 +53,13 @@ jobs:
             sleep 1
           done
           PREVIEW_URL=http://127.0.0.1:3001 npm test
-      - name: Check the configured Pages source
-        id: pages
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        run: |
-          source=$(curl --fail --silent --show-error "https://api.github.com/repos/$GITHUB_REPOSITORY/pages" | jq -er '.build_type')
-          printf 'source=%s\n' "$source" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v4
-        if: steps.pages.outputs.source == 'workflow'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.PAGES_BUILD_SOURCE == 'workflow'
         with:
           path: dist
 
   deploy:
-    if: needs.check.outputs.source == 'workflow'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.PAGES_BUILD_SOURCE == 'workflow'
     needs: check
     runs-on: ubuntu-latest
     timeout-minutes: 8
