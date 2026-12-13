@@ -10,7 +10,8 @@
     "test": "node scripts/test.mjs",
     "resume": "node scripts/resume.mjs",
     "lint": "eslint .",
-    "validate": "node scripts/validate.mjs"
+    "validate": "node scripts/validate.mjs",
+    "stage:pages": "node scripts/stage-pages.mjs"
   },
   "repository": {
     "type": "git",

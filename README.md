@@ -21,6 +21,6 @@ npm run lint
 npm run build
 ```
 
-Serve `dist` with `python3 -m http.server 3000 --directory dist`. In a separate terminal, run `npm run resume` and `npm test`. The résumé command prints the same content used on the website. The CI workflow generates the files before uploading `dist`.
+Serve `dist` with `python3 -m http.server 3000 --directory dist`. In a separate terminal, run `npm run resume` and `npm test`. The résumé command prints the same content used on the website. The CI workflow regenerates and tests both PDFs on every release. Production currently publishes the checked static output from the root of `main`. Use `npm run stage:pages` after generating and checking `dist`, and commit the staged site files with the source changes.
 
 Use `CHROME_PATH` to choose an installed Chromium and `PREVIEW_URL` to test a different server. See [MAINTENANCE.md](MAINTENANCE.md) for updates, QA, and rollback.

@@ -14,6 +14,8 @@ env:
 jobs:
   check:
     runs-on: ubuntu-latest
+    outputs:
+      source: ${{ steps.pages.outputs.source }}
     timeout-minutes: 14
     steps:
       - uses: actions/checkout@v6
@@ -43,13 +45,29 @@ jobs:
           done
           pdftotext dist/resume/yili-zh-tw.pdf - | grep -F '資訊工程學系'
           npm test
-      - uses: actions/upload-pages-artifact@v4
+      - name: Test the checked-in branch release
+        if: hashFiles('index.html') != ''
+        run: |
+          python3 -m http.server 3001 --bind 127.0.0.1 > /tmp/pages-release.log 2>&1 &
+          trap 'kill "$!"' EXIT
+          for attempt in {1..15}; do
+            if curl --fail --silent http://127.0.0.1:3001/en/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          PREVIEW_URL=http://127.0.0.1:3001 npm test
+      - name: Check the configured Pages source
+        id: pages
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          source=$(curl --fail --silent --show-error "https://api.github.com/repos/$GITHUB_REPOSITORY/pages" | jq -er '.build_type')
+          printf 'source=%s\n' "$source" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.pages.outputs.source == 'workflow'
         with:
           path: dist
 
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: needs.check.outputs.source == 'workflow'
     needs: check
     runs-on: ubuntu-latest
     timeout-minutes: 8

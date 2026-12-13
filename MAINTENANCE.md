@@ -12,7 +12,7 @@ Place approved public screenshots in `public/images`. Check readability, acciden
 
 Use the README commands and verify the English and Traditional Chinese PDFs visually and by extracting their text. Check keyboard navigation, clipboard sharing, localized route alternates, QR destinations, and the project and achievement filters. Use `SCREENSHOTS=1 npm test` to capture browser screenshots in the ignored `qa` directory.
 
-The GitHub Actions workflow runs checks on pull requests. The main branch publishes only after the test job passes. GitHub Pages uses GitHub Actions as its build source. After deployment, verify the public URL in an unauthenticated browser and run `PREVIEW_URL=https://yili-code.github.io npm test`.
+The GitHub Actions workflow runs checks on pull requests. The existing Pages source publishes static files from the root of `main`. Run `npm run stage:pages` after the build, résumé generation, and tests. Commit the resulting static files together with their source and wait for the pull request checks before merging. Root paths such as `en/`, `zh-tw/`, `images/`, and `resume/` are generated output. Make edits under `src/`, `public/`, or `scripts/`. If a repository administrator changes Pages to the GitHub Actions source, the workflow detects that setting and deploys `dist` directly. After deployment, verify the public URL in an unauthenticated browser and run `PREVIEW_URL=https://yili-code.github.io npm test`.
 
 For performance measurement, use the installed Lighthouse CLI with Chromium. Audit English and Traditional Chinese pages on mobile and desktop, and record the browser and throttling preset with the scores.
 
@@ -20,6 +20,6 @@ For performance measurement, use the installed Lighthouse CLI with Chromium. Aud
 
 The site uses public-repository GitHub Pages and standard public-repository GitHub-hosted Actions runners. It has no backend, paid API, custom domain, or analytics dependency. Check [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) and [Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) if platform terms change.
 
-A regression can be reverted on `main` and redeployed through Actions. The preceding site is on `backup/pre-portfolio-v1`. To restore it as a legacy site, restore that tree through a new commit, then set Pages to publish from the root of `main`. This preserves Git history.
+Revert a regression on `main` with a new commit and verify the following Pages build. The preceding site is on `backup/pre-portfolio-v1`. To restore it, restore that tree through a new commit and use the Pages branch source at the root of `main`. This preserves Git history.
 
 For a free static-host migration, set `SITE_URL` to the new HTTPS origin before building and generating the PDFs. The build updates canonical links, SEO, robots, vCard, and QR codes. Run the public smoke test against the new origin before distributing links.
