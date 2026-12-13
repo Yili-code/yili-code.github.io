@@ -1,0 +1,65 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import ResumeBody from '../../components/ResumeBody.astro';
+import { achievements, airflow, languages, localize, profile, type Language } from '../../data';
+const sections=['achievements','about','resume','connect'] as const;
+export const getStaticPaths=()=>languages.flatMap(lang=>(['achievements','about','resume','connect'] as const).map(section=>({params:{lang,section}})));
+const {lang,section}=Astro.params as {lang:Language;section:typeof sections[number]};
+const t=(en:string,zh:string)=>localize([en,zh],lang);
+const copy = {
+  achievements: [t('Achievements','成就與競賽'),t('Competition milestones and open-source work.','競賽里程碑與開源參與紀錄。')],
+  about: [t('About','關於我'),localize(profile.introduction,lang)],
+  resume: [t('Résumé','履歷'),localize(profile.title,lang)],
+  connect: [t('Connect','聯絡我'),t('Open to backend engineering and AI product collaboration.','歡迎交流後端工程與 AI 產品合作。')],
+};
+const [title,description]=copy[section];
+const contactUrl=new URL('/'+lang+'/connect/',Astro.site).href;
+---
+<Shell {lang} {title} {description} path={section}>
+<section class="wrap page-content">
+  <header class="page-heading"><h1>{title}</h1><p>{description}</p>
+    {section==='resume' && <div class="buttons"><a class="button primary" href={'/resume/yili-'+lang+'.pdf'} download>{t('Download PDF','下載 PDF')} ↓</a><a class="button secondary" href={'/resume/yili-'+(lang==='en'?'zh-tw':'en')+'.pdf'} download>{t('繁體中文 PDF','English PDF')}</a></div>}
+  </header>
+  {section==='about' && <div class="split-section"><h2>{t('Education','教育背景')}</h2><div><p>{localize(profile.school,lang)}</p><p>{t('My projects range from source-backed welfare discovery to Telegram workflows for market news and language learning. I’m interested in the product decisions that make AI output easier to verify and use.','我的作品涵蓋具來源佐證的福利查詢，以及透過 Telegram 提供的市場新聞與語言學習工具。我關注如何透過產品決策讓 AI 輸出更容易查證與使用。')}</p><a class="text-link" href={'/'+lang+'/projects/'}>{t('Explore projects','探索作品')} ↗</a></div></div>}
+  {section==='achievements' && <>
+    <div class="filters" id="achievement-filter" hidden><label>{t('Status','狀態')}<select id="achievement-status"><option value="">{t('All statuses','所有狀態')}</option>{[...new Map(achievements.map(item=>[item.status[0],item.status])).values()].map(status=><option value={status[0]}>{localize(status,lang)}</option>)}</select></label></div>
+    <p id="achievement-count" role="status" data-label={t('Results shown','顯示紀錄數')}></p>
+    {achievements.map(item=><article class="case-section" data-achievement={item.status[0]}><span class="eyebrow">{localize(item.status,lang)}</span><h2>{localize(item.name,lang)}</h2><p>{localize(item.description,lang)}</p>{item.url && <a class="text-link" href={item.url}>{t('View official results','查看官方得獎名單')} ↗</a>}</article>)}
+    <section class="case-section"><span class="eyebrow">{t('OPEN SOURCE','開源參與')}</span><h2>{localize(airflow.title,lang)}</h2><p>{localize(airflow.summary,lang)}</p><a class="text-link" href={airflow.url}>{t('View pull request','查看 Pull Request')} ↗</a></section>
+  </>}
+  {section==='resume' && <ResumeBody {lang}/>}
+  {section==='connect' && <div class="contact-card">
+    <div><h2>{lang==='en'?profile.name:profile.chineseName+' · '+profile.name}</h2><p>{localize(profile.title,lang)}</p>
+      <div class="buttons"><a class="button primary" href={'mailto:'+profile.email}>{t('Email Yili','寄信給 Yili')} ↗</a><a class="button secondary" href={profile.github}>GitHub ↗</a></div>
+      <div class="buttons"><button class="button secondary" id="copy-link" data-url={contactUrl} data-success={t('Link copied.','已複製連結。')} data-failure={t('Select the address below to copy it.','請選取下方網址以複製。')} hidden>{t('Copy link','複製連結')}</button><a class="button secondary" href="/yili.vcf" download>{t('Download vCard','下載 vCard')} ↓</a></div>
+      <p id="copy-status" role="status"></p><a class="text-link" id="share-address" href={contactUrl} hidden>{contactUrl}</a>
+    </div><div><img src={'/images/qr-'+lang+'.png'} alt={t('QR code for the English contact card','繁體中文聯絡名片的 QR Code')} width="146" height="146"/><a class="text-link" href={'/images/qr-'+lang+'.png'} download>{t('Download QR code','下載 QR Code')} ↓</a></div>
+  </div>}
+</section>
+</Shell>
+<script>
+  const status=document.querySelector<HTMLSelectElement>('#achievement-status');
+  if(status) {
+    document.querySelector<HTMLElement>('#achievement-filter')!.hidden=false;
+    const rows=[...document.querySelectorAll<HTMLElement>('[data-achievement]')];
+    const count=document.querySelector<HTMLElement>('#achievement-count')!;
+    status.addEventListener('change',()=>{
+      for(const row of rows) row.hidden=Boolean(status.value && row.dataset.achievement!==status.value);
+      count.textContent=count.dataset.label+' · '+rows.filter(row=>!row.hidden).length;
+    });
+  }
+  const copy=document.querySelector<HTMLButtonElement>('#copy-link');
+  if(copy) {
+    copy.hidden=false;
+    copy.addEventListener('click',async()=>{
+      const feedback=document.querySelector<HTMLElement>('#copy-status')!;
+      try {
+        await navigator.clipboard.writeText(copy.dataset.url!);
+        feedback.textContent=copy.dataset.success!;
+      } catch {
+        document.querySelector<HTMLElement>('#share-address')!.hidden=false;
+        feedback.textContent=copy.dataset.failure!;
+      }
+    });
+  }
+</script>

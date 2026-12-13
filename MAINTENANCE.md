@@ -1,0 +1,25 @@
+# Portfolio maintenance
+
+## Update the content
+
+Use `src/data.ts` for public profile facts, project case studies, achievements, source links, and résumé content. Each bilingual field stores English followed by Traditional Chinese. Update both translations in one change. For local page copy, edit the affected template under `src/pages`.
+
+Verify the status of each project and competition against the original source. Distinguish individual contributions from team results, and treat an open pull request as a submission. Publish only approved public facts. Keep private evidence, personal records, credentials, and raw correspondence outside the repository.
+
+Place approved public screenshots in `public/images`. Check readability, accidental account details, and bilingual alt text. The blue WelfareBridge hero is a conceptual workflow illustration. Run `node scripts/share.mjs` after editing the social preview artwork.
+
+## Generate and verify a release
+
+Use the README commands and verify the English and Traditional Chinese PDFs visually and by extracting their text. Check keyboard navigation, clipboard sharing, localized route alternates, QR destinations, and the project and achievement filters. Use `SCREENSHOTS=1 npm test` to capture browser screenshots in the ignored `qa` directory.
+
+The GitHub Actions workflow runs checks on pull requests. The main branch publishes only after the test job passes. GitHub Pages uses GitHub Actions as its build source. After deployment, verify the public URL in an unauthenticated browser and run `PREVIEW_URL=https://yili-code.github.io npm test`.
+
+For performance measurement, use the installed Lighthouse CLI with Chromium. Audit English and Traditional Chinese pages on mobile and desktop, and record the browser and throttling preset with the scores.
+
+## Hosting and rollback
+
+The site uses public-repository GitHub Pages and standard public-repository GitHub-hosted Actions runners. It has no backend, paid API, custom domain, or analytics dependency. Check [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) and [Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) if platform terms change.
+
+A regression can be reverted on `main` and redeployed through Actions. The preceding site is on `backup/pre-portfolio-v1`. To restore it as a legacy site, restore that tree through a new commit, then set Pages to publish from the root of `main`. This preserves Git history.
+
+For a free static-host migration, set `SITE_URL` to the new HTTPS origin before building and generating the PDFs. The build updates canonical links, SEO, robots, vCard, and QR codes. Run the public smoke test against the new origin before distributing links.

@@ -1,0 +1,67 @@
+name: Check and publish portfolio
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run validate
+      - run: npm run check
+      - run: npm run lint
+      - run: npm audit --audit-level=high
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk poppler-utils
+      - name: Generate and verify both résumés and test the site
+        run: |
+          python3 -m http.server 3000 --bind 127.0.0.1 --directory dist > /tmp/portfolio-preview.log 2>&1 &
+          trap 'kill "$!"' EXIT
+          for attempt in {1..15}; do
+            if curl --fail --silent http://127.0.0.1:3000/en/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          npm run resume
+          for language in en zh-tw; do
+            pdfinfo "dist/resume/yili-$language.pdf" | grep -Eq '^Pages:[[:space:]]+1$'
+          done
+          pdftotext dist/resume/yili-zh-tw.pdf - | grep -F '資訊工程學系'
+          npm test
+      - uses: actions/upload-pages-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: dist
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    concurrency:
+      group: portfolio-pages-production
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+qa/
+public/images/qr-*.png
+public/robots.txt
+public/yili.vcf

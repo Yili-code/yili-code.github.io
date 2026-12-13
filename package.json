@@ -1,0 +1,54 @@
+{
+  "name": "yili-site",
+  "version": "1.0.0",
+  "description": "Bilingual portfolio and résumé for Yili.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/assets.mjs && astro build && node scripts/sitemap.mjs",
+    "check": "astro check",
+    "preview": "astro preview",
+    "test": "node scripts/test.mjs",
+    "resume": "node scripts/resume.mjs",
+    "lint": "eslint .",
+    "validate": "node scripts/validate.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yili-code/yili-code.github.io.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Yili-code/yili-code.github.io/issues"
+  },
+  "homepage": "https://github.com/Yili-code/yili-code.github.io#readme",
+  "private": true,
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.1",
+    "axe-core": "^4.14.1",
+    "qrcode": "^1.5.4",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@eslint/js": "^10.0.1",
+    "@types/qrcode": "^1.5.6",
+    "@typescript-eslint/parser": "^8.75.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "lighthouse": "^13.8.0",
+    "playwright": "^1.66.0",
+    "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "css-what": "8.1.0"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}
