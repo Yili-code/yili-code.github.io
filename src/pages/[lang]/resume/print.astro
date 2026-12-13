@@ -1,0 +1,30 @@
+---
+import '@fontsource-variable/inter';
+import ResumeBody from '../../../components/ResumeBody.astro';
+import { languages, localize, profile, type Language } from '../../../data';
+export const getStaticPaths=()=>languages.map(lang=>({params:{lang}}));
+const lang=Astro.params.lang as Language;
+---
+<!doctype html>
+<html lang={lang==='en'?'en':'zh-TW'}>
+<head><meta charset="utf-8"/><meta name="robots" content="noindex"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Yili | {lang==='en'?'Résumé':'履歷'}</title></head>
+<body>
+<header><h1>Yili<span>.</span></h1><p>{localize(profile.title,lang)}</p><div><a href={new URL('/'+lang+'/',Astro.site)}>{lang==='en'?'Portfolio':'作品集'}</a> · <a href={profile.github}>GitHub</a> · <a href={'mailto:'+profile.email}>{profile.email}</a></div></header>
+<ResumeBody {lang}/>
+</body>
+</html>
+<style is:global>
+@page{size:A4;margin:15mm 17mm}
+html{font-family:"Inter Variable","Noto Sans CJK TC",sans-serif;color:#18181b;background:white;font-size:10.5pt;line-height:1.42}
+body{margin:0 auto;max-width:176mm}
+header{border-bottom:2px solid #315bff;padding-bottom:9px}
+h1{font-size:38pt;line-height:1;margin:0;letter-spacing:-.055em}
+h1 span,a{color:#234bec}
+h2{margin:13px 0 3px;font-size:13pt;line-height:1.2}
+h3{margin:6px 0 2px;font-size:10.5pt}
+small{font-weight:400;color:#525866;font-size:8.5pt}
+p{margin:0}
+header p{font-size:12pt;font-weight:650;margin:5px 0}
+.resume-project{break-inside:avoid}
+@media screen{body{padding:25px}}
+</style>

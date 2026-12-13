@@ -1,0 +1,87 @@
+---
+import '@fontsource-variable/inter';
+import '../styles.css';
+import { localize, profile, type Language } from '../data';
+interface Props { lang: Language; title: string; description: string; path?: string; noindex?: boolean }
+const {lang,title,description,path='',noindex=false}=Astro.props;
+const t=(en:string,zh:string)=>localize([en,zh],lang);
+const other=lang==='en'?'zh-tw':'en';
+const site=Astro.site!;
+const url=(language:string)=>new URL('/'+language+'/'+(path ? path+'/' : ''),site);
+const name=path ? title+' | Yili' : 'Yili — '+title;
+const menu=[['',t('Home','首頁')],['projects',t('Projects','作品')],['achievements',t('Achievements','成就')],['about',t('About','關於')],['resume',t('Resume','履歷')]];
+---
+<!doctype html>
+<html lang={t('en','zh-TW')}>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>{name}</title>
+<meta name="description" content={description}/>
+{noindex && <meta name="robots" content="noindex"/>}
+<link rel="canonical" href={url(lang)}/>
+<link rel="alternate" hreflang="en" href={url('en')}/>
+<link rel="alternate" hreflang="zh-TW" href={url('zh-tw')}/>
+<link rel="alternate" hreflang="x-default" href={url('en')}/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<meta property="og:title" content={name}/>
+<meta property="og:description" content={description}/>
+<meta property="og:url" content={url(lang)}/>
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content={t('en_US','zh_TW')}/>
+<meta property="og:image" content={new URL('/images/share.png',site)}/>
+<meta property="og:image:alt" content="Yili — AI Product Builder"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<script type="application/ld+json" is:inline set:html={JSON.stringify({'@context':'https://schema.org','@type':'Person',name:profile.name,alternateName:profile.chineseName,url:site.href,sameAs:[profile.github],jobTitle:localize(profile.title,lang),affiliation:{'@type':'CollegeOrUniversity',name:'National Taiwan Ocean University'}})}></script>
+<script is:inline>
+  try {
+    const theme = localStorage.getItem('yili-theme');
+    const dark = theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    if (/^\/(en|zh-tw)\//.test(location.pathname)) localStorage.setItem('yili-language', location.pathname.split('/')[1]);
+  } catch {}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">{t('Skip to content','跳至主要內容')}</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href={'/'+lang+'/'} aria-label={t('Yili home','Yili 首頁')}>Yili<span>.</span></a>
+    <nav id="navigation" aria-label={t('Main navigation','主要導覽')}>
+      {menu.map(([route,label])=><a href={'/'+lang+'/'+(route?route+'/':'')} aria-current={(route===(path.split('/')[0]||''))?'page':undefined}>{label}</a>)}
+    </nav>
+    <div class="header-actions">
+      <a class="language" href={url(other).pathname} lang={t('zh-TW','en')} hreflang={t('zh-TW','en')}>{t('中文','EN')}</a>
+      <button class="icon-button" id="theme" aria-label={t('Toggle dark mode','切換深色模式')} aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.9 13.2A8.7 8.7 0 0 1 10.8 3.1a8.8 8.8 0 1 0 10.1 10.1Z"/></svg></button>
+      <a class="top-contact" href={'/'+lang+'/connect/'}>{t('Connect','聯絡')} <span aria-hidden="true">↗</span></a>
+      <button id="menu-toggle" class="icon-button menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label={t('Toggle navigation','切換導覽')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main"><slot/></main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a class="wordmark" href={'/'+lang+'/'}>Yili<span>.</span></a>
+    <span>© {new Date().getUTCFullYear()} Yili</span>
+    <a href={profile.github}>GitHub ↗</a>
+    <a href={'/'+lang+'/connect/'}>{t('Connect','聯絡')} ↗</a>
+  </div>
+</footer>
+<script>
+  const theme=document.querySelector<HTMLButtonElement>('#theme')!;
+  function syncTheme() { theme.setAttribute('aria-pressed', String(document.documentElement.dataset.theme==='dark')); }
+  syncTheme();
+  theme.addEventListener('click',()=>{
+    const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+    document.documentElement.dataset.theme=next;
+    try { localStorage.setItem('yili-theme',next); } catch {}
+    syncTheme();
+  });
+  const toggle=document.querySelector<HTMLButtonElement>('#menu-toggle')!;
+  const nav=document.querySelector<HTMLElement>('#navigation')!;
+  function setMenu(open:boolean) { toggle.setAttribute('aria-expanded',String(open)); nav.dataset.open=String(open); }
+  toggle.addEventListener('click',()=>setMenu(toggle.getAttribute('aria-expanded')==='false'));
+  document.addEventListener('keydown',(event)=>{ if(event.key==='Escape' && nav.dataset.open==='true') { setMenu(false); toggle.focus(); } });
+</script>
+</body>
+</html>
