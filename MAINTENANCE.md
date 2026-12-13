@@ -10,7 +10,7 @@ Place approved public screenshots in `public/images`. Check readability, acciden
 
 ## Generate and verify a release
 
-Use the README commands and verify the English and Traditional Chinese PDFs visually and by extracting their text. Check keyboard navigation, clipboard sharing, localized route alternates, QR destinations, and the project and achievement filters. Use `SCREENSHOTS=1 npm test` to capture browser screenshots in the ignored `qa` directory.
+Use the README commands and verify the English and Traditional Chinese PDFs visually and by extracting their text. Check keyboard navigation, clipboard sharing, localized route alternates, QR destinations, and the project and achievement listings. Use `SCREENSHOTS=1 npm test` to capture browser screenshots in the ignored `qa` directory.
 
 The GitHub Actions workflow runs checks on pull requests. The existing Pages source publishes static files from the root of `main`. Run `npm run stage:pages` after the build, résumé generation, and tests. Commit the resulting static files together with their source and wait for the pull request checks before merging. Root paths such as `en/`, `zh-tw/`, `images/`, and `resume/` are generated output. Make edits under `src/`, `public/`, or `scripts/`. If a repository administrator changes Pages to the GitHub Actions source, set the repository Actions variable `PAGES_BUILD_SOURCE` to `workflow` and run the workflow to deploy `dist` directly. After deployment, verify the public URL in an unauthenticated browser and run `PREVIEW_URL=https://yili-code.github.io npm test`.
 

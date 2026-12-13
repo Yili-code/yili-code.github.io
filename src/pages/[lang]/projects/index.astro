@@ -1,7 +1,7 @@
 ---
 import Shell from '../../../layouts/Shell.astro';
 import ProjectCard from '../../../components/ProjectCard.astro';
-import { categories, languages, localize, projects, type Language } from '../../../data';
+import { languages, localize, projects, type Language } from '../../../data';
 export const getStaticPaths=()=>languages.map(lang=>({params:{lang}}));
 const lang=Astro.params.lang as Language;
 const t=(en:string,zh:string)=>localize([en,zh],lang);
@@ -11,31 +11,6 @@ const description=t('Case studies in AI products, backend automation, and practi
 <Shell {lang} {title} {description} path="projects">
 <section class="wrap page-content">
   <div class="page-heading"><h1>{title}</h1><p>{description}</p></div>
-  <div class="filters" data-filters hidden>
-    <label>{t('Search projects','搜尋作品')}<input type="search" data-search placeholder={t('Name, keyword or technology','名稱、關鍵字或技術')}/></label>
-    <label>{t('Category','類別')}<select data-filter="category"><option value="">{t('All categories','所有類別')}</option>{categories.map(option=><option value={option[0]}>{localize(option,lang)}</option>)}</select></label>
-  </div>
-  <p id="project-count" role="status" data-label={t('Projects shown','顯示作品數')} data-empty={t('No projects match your search and filters.','沒有符合搜尋和篩選條件的作品。')}>{t('Projects shown','顯示作品數')} · {projects.length}</p>
   <div class="project-grid">{projects.map(project=><ProjectCard {project} {lang}/>)}</div>
 </section>
 </Shell>
-<script>
-  const filters=document.querySelector<HTMLElement>('[data-filters]')!;
-  const category=filters.querySelector<HTMLSelectElement>('select')!;
-  const cards=[...document.querySelectorAll<HTMLElement>('.project-card')];
-  const count=document.querySelector<HTMLElement>('#project-count')!;
-  const search=filters.querySelector<HTMLInputElement>('[data-search]')!;
-  const textByCard=cards.map(card=>card.textContent?.toLowerCase() ?? '');
-  filters.hidden=false;
-  function filterProjects() {
-    const terms=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    cards.forEach((card,index)=>{
-      const matchesCategory=!category.value || card.dataset.category===category.value;
-      card.hidden=!matchesCategory || !terms.every(term=>textByCard[index].includes(term));
-    });
-    const visible=cards.filter(card=>!card.hidden).length;
-    count.textContent=visible ? count.dataset.label+' · '+visible : count.dataset.empty!;
-  }
-  category.addEventListener('change',filterProjects);
-  search.addEventListener('input',filterProjects);
-</script>

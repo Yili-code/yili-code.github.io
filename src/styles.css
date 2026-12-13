@@ -91,9 +91,6 @@ nav a[aria-current=page]::after{content:"";position:absolute;height:2px;bottom:1
 .page-heading{margin:12px 0 32px}
 .page-heading h1{font-size:clamp(44px,7vw,82px);letter-spacing:-.075em;font-weight:780;line-height:1.04;margin:10px 0 13px}
 .page-heading p:not(.eyebrow){font-size:17px;max-width:65ch}
-.filters{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 16px}
-.filters label{font-size:13px;font-weight:650;display:grid;gap:5px}
-.filters :is(select,input){height:41px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:8px;padding:0 11px}
 [role=status]{font-size:13px;color:var(--muted);margin-bottom:8px}
 .tags{padding:0;margin:15px 0;list-style:none;display:flex;flex-wrap:wrap;gap:7px}
 .tags li{background:var(--wash);color:var(--link);border-radius:6px;padding:4px 8px;font-size:12px;font-weight:630}
