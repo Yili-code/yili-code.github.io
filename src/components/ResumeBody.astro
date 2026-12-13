@@ -1,5 +1,5 @@
 ---
-import { achievements, airflow, localize, profile, projects, type Language } from '../data';
+import { achievements, airflow, localize, profile, projectRepository, resumeProjects, type Language } from '../data';
 interface Props { lang: Language }
 const {lang}=Astro.props;
 const t=(en:string,zh:string)=>localize([en,zh],lang);
@@ -8,7 +8,7 @@ const t=(en:string,zh:string)=>localize([en,zh],lang);
   <section><h2>{t('Profile','個人簡介')}</h2><p>{localize(profile.introduction,lang)}</p></section>
   <section><h2>{t('Education','教育背景')}</h2><p>{localize(profile.school,lang)}</p></section>
   <section><h2>{t('Selected project experience','精選專案經歷')}</h2>
-    {projects.map(project=><div class="resume-project"><h3><a href={'https://github.com/Yili-code/'+project.repo}>{project.name}</a> <small>{project.tags.join(' · ')}</small></h3><p>{localize(project.contribution,lang)}</p></div>)}
+    {resumeProjects.map(project=><div class="resume-project"><h3><a href={projectRepository(project)}>{project.name}</a> <small>{project.tags.join(' · ')}</small></h3><p>{localize(project.contribution,lang)}</p></div>)}
   </section>
   <section><h2>{t('Competitions and open source','競賽與開源')}</h2>
     {achievements.slice(0,2).map(item=><div><h3>{item.url ? <a href={item.url}>{localize(item.name,lang)}</a> : localize(item.name,lang)} · {localize(item.status,lang)}</h3><p>{localize(item.description,lang)}</p></div>)}

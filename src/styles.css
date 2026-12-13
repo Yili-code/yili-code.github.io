@@ -101,7 +101,7 @@ nav a[aria-current=page]::after{content:"";position:absolute;height:2px;bottom:1
 .page-heading p:not(.eyebrow){font-size:17px;max-width:65ch}
 .filters{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 16px}
 .filters label{font-size:13px;font-weight:650;display:grid;gap:5px}
-.filters select{height:41px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:8px;padding:0 11px}
+.filters :is(select,input){height:41px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:8px;padding:0 11px}
 [role=status]{font-size:13px;color:var(--muted);margin-bottom:8px}
 .tags{padding:0;margin:15px 0;list-style:none;display:flex;flex-wrap:wrap;gap:7px}
 .tags li{background:var(--wash);color:var(--blue);border-radius:6px;padding:4px 8px;font-size:12px;font-weight:630}
@@ -129,3 +129,6 @@ nav a[aria-current=page]::after{content:"";position:absolute;height:2px;bottom:1
 .case-diagram ol{list-style:none;padding:0;margin:15px 0;display:grid;gap:11px}
 .case-diagram li{display:grid;gap:3px;padding:10px 13px;background:var(--surface);border-left:3px solid var(--accent);border-radius:6px;color:var(--muted);font-size:13px}
 .case-diagram li b{color:var(--text);font-size:14px}
+
+.project-copy .tags{margin:12px 0 0}
+.project-visual:is(.roleweave,.citechecker){place-items:center;padding:14px}.project-visual:is(.roleweave,.citechecker) img{width:100%;max-width:100%;border-radius:8px}

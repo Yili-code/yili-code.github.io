@@ -12,10 +12,11 @@ const description=t('Case studies in AI products, backend automation, and practi
 <section class="wrap page-content">
   <div class="page-heading"><h1>{title}</h1><p>{description}</p></div>
   <div class="filters" data-filters hidden>
+    <label>{t('Search projects','搜尋作品')}<input type="search" data-search placeholder={t('Name, keyword or technology','名稱、關鍵字或技術')}/></label>
     <label>{t('Category','類別')}<select data-filter="category"><option value="">{t('All categories','所有類別')}</option>{categories.map(option=><option value={option[0]}>{localize(option,lang)}</option>)}</select></label>
     <label>{t('Status','狀態')}<select data-filter="status"><option value="">{t('All statuses','所有狀態')}</option>{statuses.map(option=><option value={option[0]}>{localize(option,lang)}</option>)}</select></label>
   </div>
-  <p id="project-count" role="status" data-label={t('Projects shown','顯示作品數')} data-empty={t('No projects match both filters.','沒有同時符合兩項篩選條件的作品。')}></p>
+  <p id="project-count" role="status" data-label={t('Projects shown','顯示作品數')} data-empty={t('No projects match your search and filters.','沒有符合搜尋和篩選條件的作品。')}>{t('Projects shown','顯示作品數')} · {projects.length}</p>
   <div class="project-grid">{projects.map(project=><ProjectCard {project} {lang}/>)}</div>
 </section>
 </Shell>
@@ -24,10 +25,18 @@ const description=t('Case studies in AI products, backend automation, and practi
   const controls=[...filters.querySelectorAll('select')];
   const cards=[...document.querySelectorAll<HTMLElement>('.project-card')];
   const count=document.querySelector<HTMLElement>('#project-count')!;
+  const search=filters.querySelector<HTMLInputElement>('[data-search]')!;
+  const textByCard=cards.map(card=>card.textContent?.toLowerCase() ?? '');
   filters.hidden=false;
-  filters.addEventListener('change',()=>{
-    for(const card of cards) card.hidden=controls.some(control=>control.value && card.dataset[control.dataset.filter!]!==control.value);
+  function filterProjects() {
+    const terms=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    cards.forEach((card,index)=>{
+      const matchesFilters=controls.every(control=>!control.value || card.dataset[control.dataset.filter!]===control.value);
+      card.hidden=!matchesFilters || !terms.every(term=>textByCard[index].includes(term));
+    });
     const visible=cards.filter(card=>!card.hidden).length;
     count.textContent=visible ? count.dataset.label+' · '+visible : count.dataset.empty!;
-  });
+  }
+  filters.addEventListener('change',filterProjects);
+  search.addEventListener('input',filterProjects);
 </script>
