@@ -30,6 +30,7 @@ jobs:
               flags=()
               if [ "$preset" = desktop ]; then flags+=(--preset=desktop); fi
               npx --no-install lighthouse "$PREVIEW_URL/$language/" "${flags[@]}" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="qa/lighthouse-public-$language-$preset.json" --quiet
+              jq -c '{url:.finalDisplayedUrl,mode:.configSettings.formFactor,version:.lighthouseVersion,browser:.environment.networkUserAgent,scores:(.categories|map_values(.score*100))}' "qa/lighthouse-public-$language-$preset.json"
             done
           done
       - uses: actions/upload-artifact@v7
