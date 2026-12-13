@@ -54,14 +54,14 @@ const t=(en:string,zh:string)=>localize([en,zh],lang);
   .resume-achievements span { display: block; color: var(--muted, #454950); }
   .resume-achievements li + li { margin-top: 12px; }
   @media print {
-    .resume-sheet { line-height: 1.44; }
-    .resume-sheet section + section { margin-top: 15pt; }
+    .resume-sheet { line-height: var(--resume-print-leading, 1.44); }
+    .resume-sheet section + section { margin-top: var(--resume-print-section-gap, 15pt); }
     .resume-sheet h2 { padding-bottom: 3pt; margin-bottom: 6pt; }
     .resume-sheet h3 { font-size: 1em; }
     .resume-sheet small { font-size: .78em; }
     .resume-sheet ul { margin-top: 4pt; }
     .resume-sheet li + li, .resume-sheet dl > div + div { margin-top: 3pt; }
-    .resume-entry + .resume-entry { margin-top: 9pt; }
+    .resume-entry + .resume-entry { margin-top: var(--resume-print-entry-gap, 9pt); }
     .resume-entry, .resume-achievements li { break-inside: avoid; }
     .resume-achievements span { display: inline; margin-inline-start: .6em; }
     .resume-sheet dt, .resume-sheet dd { display: inline; }
