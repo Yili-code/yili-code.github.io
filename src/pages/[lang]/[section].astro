@@ -15,7 +15,7 @@ const [title,description]=copy[section];
 const contactUrl=new URL('/'+lang+'/connect/',Astro.site).href;
 ---
 <Shell {lang} {title} {description} path={section}>
-<section class="wrap page-content">
+<section class:list={['wrap page-content', {'resume-page':section==='resume'}]}>
   <header class="page-heading"><h1>{section==='resume' ? t(profile.name,profile.chineseName+'（'+profile.name+'）') : title}</h1><p>{description}</p>
     {section==='resume' && <p class="resume-contact"><a href={'mailto:'+profile.email}>{profile.email}</a> <a href={profile.github}>GitHub</a></p>}
     {section==='resume' && <div class="buttons"><a class="button primary" href={'/resume/yili-'+lang+'.pdf'} download>{t('Download PDF','下載 PDF')} ↓</a><a class="button secondary" href={'/resume/yili-'+(lang==='en'?'zh-tw':'en')+'.pdf'} download>{t('繁體中文 PDF','English PDF')}</a></div>}
