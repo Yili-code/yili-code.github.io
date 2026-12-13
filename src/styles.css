@@ -98,6 +98,7 @@ nav a[aria-current=page]::after{content:"";position:absolute;height:2px;bottom:1
 .tags li{background:var(--wash);color:var(--blue);border-radius:6px;padding:4px 8px;font-size:12px;font-weight:630}
 .case-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:35px}
 .case-section{max-width:65ch;border-top:1px solid var(--line);padding:18px 0}
+.case-grid .case-section+.case-section{border-top:0}
 .case-section h2,.resume-sheet h2,.contact-card h2{font-size:23px;font-weight:720;letter-spacing:-.038em;margin-bottom:5px}
 .case-media{display:grid;align-self:start;gap:15px}
 .case-image{margin:0;align-self:start;border-radius:12px;border:1px solid var(--line);overflow:hidden;background:var(--surface)}
