@@ -1,0 +1,39 @@
+name: Verify public portfolio
+on:
+  push:
+    branches: [portfolio-public-verification]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PREVIEW_URL: https://yili-code.github.io
+      SCREENSHOTS: '1'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
+      - name: Test and audit the live HTTPS site
+        run: |
+          export CHROME_PATH="$(node --input-type=module -e "import { chromium } from 'playwright'; console.log(chromium.executablePath())")"
+          npm test
+          for language in en zh-tw; do
+            for preset in mobile desktop; do
+              flags=()
+              if [ "$preset" = desktop ]; then flags+=(--preset=desktop); fi
+              npx --no-install lighthouse "$PREVIEW_URL/$language/" "${flags[@]}" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="qa/lighthouse-public-$language-$preset.json" --quiet
+            done
+          done
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: public-portfolio-verification
+          path: qa/
