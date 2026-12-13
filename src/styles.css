@@ -67,7 +67,7 @@ nav a[aria-current=page]::after{content:"";position:absolute;height:2px;bottom:1
 .section-heading h2,.split-section h2,.contact-band h2{font-size:clamp(29px,4vw,48px);font-weight:730;letter-spacing:-.065em;line-height:1.12;margin-top:7px}
 .project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px}
 .project-card{border-radius:14px;border:1px solid var(--line);background:var(--surface);overflow:hidden}
-.project-link{display:block;height:100%;transition:color .18s}
+.project-link{display:block;height:100%}
 .project-link:focus-visible{outline-offset:-4px}
 .project-link:hover h3{color:var(--blue)}
 .project-visual{height:220px;background:#ebefff;display:grid;place-items:start center;overflow:hidden;padding:20px 22px 0}
