@@ -23,4 +23,18 @@ a{color:inherit}
 header p{font-size:11pt;font-weight:600;margin:3pt 0}
 header div{font-size:9.5pt}
 @media screen{body{padding:25px}}
+@media print {
+  html {
+    font-size: 11pt;
+    --resume-print-leading: 1.47;
+    --resume-print-section-gap: 17pt;
+    --resume-print-entry-gap: 12pt;
+  }
+  html[lang="zh-TW"] {
+    font-size: 12pt;
+    --resume-print-leading: 1.53;
+    --resume-print-section-gap: 21pt;
+    --resume-print-entry-gap: 14pt;
+  }
+}
 </style>
