@@ -65,7 +65,7 @@ export const projects: Project[] = [
     problem: ['A citation can point to a real judgment while quoting it incorrectly or attributing the wrong view to the court.', '即使引用的裁判確實存在，書狀仍可能引錯原文，或把其他當事人的主張誤當成法院見解。'],
     approach: ['Look up citation identifiers, compare quoted passages with original text, and return source excerpts and links for human review.', '查找引文的字號與條號、比對原始段落，並附上來源原文與連結供人工查核。'],
     contribution: ['I took part in the NextWave team entry for a legal-brief citation checker. The linked public repository documents the project implementation.', '我參與 NextWave 法創黑客松的書狀引用查證團隊作品。連結中的公開儲存庫記載專案實作。'],
-    result: ['The team’s entry advanced to the 2026 NextWave AI Legal Hackathon finals.', '團隊作品入圍 2026 NextWave AI 法創黑客松決賽。'],
+    result: ['The team qualified for the 2026 NextWave AI Legal Hackathon finals and has yet to compete in the final round.', '團隊作品已入圍 2026 NextWave AI 法創黑客松決賽，目前尚未參加決賽。'],
   },
   {
     slug: 'chronos', name: 'Chronos', category: 'Productivity', status: 'Self-hosted', repo: 'Chronos', tags: ['Python', 'Gemini', 'Telegram', 'SQLite'],
@@ -146,9 +146,14 @@ export const achievements: Achievement[] = [
     url: 'https://innoserveawards.tca.org.tw/award.aspx',
   },
   {
-    name: ['2026 NextWave AI Legal Hackathon · 法現問題', '2026 NextWave AI 法創黑客松 · 法現問題'],
+    name: ['2026 NextWave AI Legal Hackathon · CiteCheck', '2026 NextWave AI 法創黑客松 · 法現問題（CiteCheck）'],
     status: ['Finalist', '決賽入圍'],
-    description: ['The team advanced to the finals with a system for checking citations in legal briefs.', '團隊以 AI 書狀引用查證系統晉級決賽。'],
+    description: ['The team qualified for the finals with its legal-brief citation checker. The team has yet to compete in the final round.', '團隊以 AI 書狀引用查證系統入圍決賽，目前尚未參加決賽。'],
+  },
+  {
+    name: ['HandoffLock', 'HandoffLock'],
+    status: ['Finalist', '決賽入圍'],
+    description: ['The team qualified for the finals and has yet to compete in the final round.', '團隊已入圍決賽，目前尚未參加決賽。'],
   },
   {
     name: ['2026 NextWave AI Legal Hackathon · PreHire Evidence', '2026 NextWave AI 法創黑客松 · PreHire Evidence'],
