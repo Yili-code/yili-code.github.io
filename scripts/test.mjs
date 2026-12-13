@@ -24,17 +24,22 @@ try {
   await page.waitForURL('**/en/');
   assert.equal(await page.locator('h1').textContent(),'Yili');
   await page.evaluate(()=>window.scrollTo(0,600));
-  await page.waitForFunction(()=>Number.parseFloat(document.querySelector('.hero-background').style.getPropertyValue('--hero-scroll'))>0);
+  await page.waitForFunction(()=>Number.parseFloat(document.querySelector('.site-background').style.getPropertyValue('--background-scroll'))>0);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  assert.equal(await page.locator('.hero-background').evaluate(node=>window.getComputedStyle(node).transform),'none');
+  assert.equal(await page.locator('.site-background').evaluate(node=>window.getComputedStyle(node).transform),'none');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.evaluate(()=>window.scrollTo(0,0));
+  await visit('/en/projects/welfarebridge/');
+  await page.evaluate(()=>window.scrollTo(0,600));
+  await page.waitForFunction(()=>Number.parseFloat(document.querySelector('.site-background').style.getPropertyValue('--background-scroll'))>0);
+
   const routes=['','projects/','about/','resume/','connect/',...projects.map(project=>'projects/'+project.slug+'/')];
   for(const lang of ['en','zh-tw']) {
     for(const route of routes) {
       const path='/'+lang+'/'+route;
       await visit(path);
       assert.equal(await page.locator('h1').count(),1,path);
+      assert.equal(await page.locator('.site-background').count(),1,path);
       assert.equal(await page.locator('html').getAttribute('lang'),lang==='en'?'en':'zh-TW',path);
       assert.equal(new URL(await page.locator('link[rel=canonical]').getAttribute('href')).pathname,path);
       assert.equal(await page.locator('link[rel=alternate][hreflang]').count(),3);

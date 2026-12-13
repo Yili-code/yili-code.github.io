@@ -10,7 +10,6 @@ const welfarebridge=projects.find(project=>project.slug==='welfarebridge')!;
 ---
 <Shell lang={lang} title={localize(profile.title,lang)} description={localize(profile.introduction,lang)}>
   <div class="home">
-    <div class="hero-background" aria-hidden="true"></div>
     <section class="hero wrap">
       <div class="hero-copy">
         <p class="eyebrow"><span class="blue-line"></span>{t('AI PRODUCT BUILDER','AI 產品開發者')}</p>
@@ -53,28 +52,3 @@ const welfarebridge=projects.find(project=>project.slug==='welfarebridge')!;
     <section class="wrap contact-band"><div><h2>{t('Let’s connect.','歡迎聯絡。')}</h2><p>{t('Open to backend engineering and AI product collaboration.','歡迎交流後端工程與 AI 產品合作。')}</p></div><a class="button primary" href={href('connect')}>{t('Get in touch','與我聯絡')} ↗</a></section>
   </div>
 </Shell>
-<script>
-  const background = document.querySelector<HTMLElement>('.hero-background');
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let frame: number | undefined;
-
-  function updateBackground() {
-    frame = undefined;
-    const scrollRange = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    const progress = Math.min(1, Math.max(0, scrollY / scrollRange));
-    const offset = reduceMotion.matches ? 0 : progress * 168;
-    background?.style.setProperty('--hero-scroll', offset + 'px');
-  }
-
-  function queueUpdate() {
-    if (frame === undefined) frame = requestAnimationFrame(updateBackground);
-  }
-
-  if (background) {
-    addEventListener('scroll', queueUpdate, { passive: true });
-    addEventListener('resize', queueUpdate);
-    addEventListener('pageshow', queueUpdate);
-    reduceMotion.addEventListener('change', queueUpdate);
-    updateBackground();
-  }
-</script>
