@@ -46,7 +46,7 @@ const menu=[['',t('Home','首頁')],['projects',t('Projects','作品')],['achiev
 <a class="skip" href="#main">{t('Skip to content','跳至主要內容')}</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="wordmark" href={'/'+lang+'/'} aria-label={t('Yili home','Yili 首頁')}>Yili<span>.</span></a>
+    <a class="wordmark" href={'/'+lang+'/'} aria-label={t('Yili home','Yili 首頁')}>Yili</a>
     <nav id="navigation" aria-label={t('Main navigation','主要導覽')}>
       {menu.map(([route,label])=><a href={'/'+lang+'/'+(route?route+'/':'')} aria-current={(route===(path.split('/')[0]||''))?'page':undefined}>{label}</a>)}
     </nav>
@@ -61,7 +61,7 @@ const menu=[['',t('Home','首頁')],['projects',t('Projects','作品')],['achiev
 <main id="main"><slot/></main>
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <a class="wordmark" href={'/'+lang+'/'}>Yili<span>.</span></a>
+    <a class="wordmark" href={'/'+lang+'/'}>Yili</a>
     <span>© {new Date().getUTCFullYear()} Yili</span>
     <a href={profile.github}>GitHub ↗</a>
     <a href={'/'+lang+'/connect/'}>{t('Connect','聯絡')} ↗</a>
