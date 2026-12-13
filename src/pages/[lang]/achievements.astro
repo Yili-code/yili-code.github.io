@@ -1,0 +1,19 @@
+---
+import { languages } from '../../data';
+export const getStaticPaths=()=>languages.map(lang=>({params:{lang}}));
+const lang=Astro.params.lang;
+const destination='/'+lang+'/#achievements';
+const title=lang==='en'?'Achievements':'成就與競賽';
+---
+<!doctype html>
+<html lang={lang==='en'?'en':'zh-TW'}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <meta http-equiv="refresh" content={'0;url='+destination} />
+  <link rel="canonical" href={new URL('/'+lang+'/', Astro.site)} />
+  <title>{title}</title>
+</head>
+<body><a href={destination}>{title}</a></body>
+</html>

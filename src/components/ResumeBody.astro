@@ -1,17 +1,61 @@
 ---
-import { achievements, airflow, localize, profile, projectRepository, resumeProjects, type Language } from '../data';
+import { airflow, localize, profile, projectRepository, resumeProjects, resumeSkills, selectedAchievements, type Language } from '../data';
 interface Props { lang: Language }
 const {lang}=Astro.props;
 const t=(en:string,zh:string)=>localize([en,zh],lang);
 ---
 <div class="resume-sheet">
-  <section><h2>{t('Profile','個人簡介')}</h2><p>{localize(profile.introduction,lang)}</p></section>
-  <section><h2>{t('Education','教育背景')}</h2><p>{localize(profile.school,lang)}</p></section>
-  <section><h2>{t('Selected project experience','精選專案經歷')}</h2>
-    {resumeProjects.map(project=><div class="resume-project"><h3><a href={projectRepository(project)}>{project.name}</a> <small>{project.tags.join(' · ')}</small></h3><p>{localize(project.contribution,lang)}</p></div>)}
+  <section>
+    <h2>{t('Education','學歷')}</h2>
+    <p>{localize(profile.school,lang)}</p>
   </section>
-  <section><h2>{t('Competitions and open source','競賽與開源')}</h2>
-    {achievements.slice(0,2).map(item=><div><h3>{item.url ? <a href={item.url}>{localize(item.name,lang)}</a> : localize(item.name,lang)} · {localize(item.status,lang)}</h3><p>{localize(item.description,lang)}</p></div>)}
-    <h3><a href={airflow.url}>{localize(airflow.title,lang)}</a></h3><p>{localize(airflow.summary,lang)}</p>
+  <section>
+    <h2>{t('Technical skills','技術能力')}</h2>
+    <dl>{resumeSkills.map(({label,tools})=><div><dt>{localize(label,lang)}</dt><dd>{tools}</dd></div>)}</dl>
+  </section>
+  <section>
+    <h2>{t('Selected projects','精選專案')}</h2>
+    {resumeProjects.map(({project,bullets})=><div class="resume-entry">
+      <h3><a href={projectRepository(project)}>{project.name}</a> <small>{project.tags.join(' · ')}</small></h3>
+      <ul>{bullets.map(bullet=><li>{localize(bullet,lang)}</li>)}</ul>
+    </div>)}
+  </section>
+  <section>
+    <h2>{t('Selected achievements','精選成就')}</h2>
+    <ul class="resume-achievements">
+      {selectedAchievements.map(item=><li>
+        <strong>{item.url ? <a href={item.url}>{localize(item.name,lang)}</a> : localize(item.name,lang)}</strong>
+        <span>{localize(item.status,lang)}{item.status[0]==='Finalist' && t(' · Final round pending',' · 尚未出賽')}</span>
+      </li>)}
+    </ul>
+  </section>
+  <section>
+    <h2>{t('Open source','開源貢獻')}</h2>
+    <div class="resume-entry">
+      <h3><a href={airflow.url}>Apache Airflow · PR #77554</a></h3>
+      <ul><li>{t('Reviewed and submitted a fix to keep task-instance notes synchronized during navigation. PR open.','審閱並提交修正，讓使用者切換任務執行個體時備註能同步更新。PR 尚在審查。')}</li></ul>
+    </div>
   </section>
 </div>
+
+<style>
+  .resume-sheet { max-width: 790px; }
+  .resume-sheet section + section { margin-top: 21px; }
+  .resume-sheet h2 { margin: 0 0 8px; font-size: 1.08em; font-weight: 760; padding-bottom: 5px; border-bottom: 1px solid var(--line, #bbb); }
+  .resume-sheet h3 { margin: 0; font-size: 1em; font-weight: 750; }
+  .resume-sheet ul { list-style: disc; padding-inline-start: 1.2em; margin: 3px 0 0; }
+  .resume-sheet li + li { margin-top: 2px; }
+  .resume-sheet p, .resume-sheet dl, .resume-sheet dd { margin: 0; }
+  .resume-sheet dt, .resume-sheet dd { display: inline; }
+  .resume-sheet dt { font-weight: 690; margin-inline-end: .6em; }
+  .resume-sheet a { text-decoration: underline; text-underline-offset: .18em; }
+  .resume-sheet small { color: var(--muted, #454950); font-size: .78em; font-weight: 500; margin-inline-start: .4em; }
+  .resume-entry + .resume-entry { margin-top: 11px; }
+  .resume-achievements span { margin-inline-start: .55em; color: var(--muted, #454950); }
+  @media print {
+    .resume-sheet section + section { margin-top: 9pt; }
+    .resume-sheet h2 { padding-bottom: 2pt; margin-bottom: 4pt; }
+    .resume-entry + .resume-entry { margin-top: 6pt; }
+    .resume-entry, .resume-achievements li { break-inside: avoid; }
+  }
+</style>

@@ -48,7 +48,7 @@ const menu=[['',t('Home','首頁')],['projects',t('Projects','作品')],['achiev
   <div class="wrap header-inner">
     <a class="wordmark" href={'/'+lang+'/'} aria-label={t('Yili home','Yili 首頁')}>Yili</a>
     <nav id="navigation" aria-label={t('Main navigation','主要導覽')}>
-      {menu.map(([route,label])=><a href={'/'+lang+'/'+(route?route+'/':'')} aria-current={(route===(path.split('/')[0]||''))?'page':undefined}>{label}</a>)}
+      {menu.map(([route,label])=><a href={'/'+lang+'/'+(route==='achievements'?'#achievements':route?route+'/':'')} aria-current={(route===(path.split('/')[0]||''))?'page':undefined}>{label}</a>)}
     </nav>
     <div class="header-actions">
       <a class="language" href={url(other).pathname} lang={t('zh-TW','en')} hreflang={t('zh-TW','en')}>{t('中文','EN')}</a>
