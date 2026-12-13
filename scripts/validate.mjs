@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { access } from 'node:fs/promises';
-import { achievements, airflow, categories, profile, projects, statuses } from '../src/data.ts';
+import { achievements, airflow, categories, profile, projectRepository, projects, statuses } from '../src/data.ts';
 
 function bilingual(value, field) {
   assert.equal(value.length, 2, field);
@@ -21,6 +21,8 @@ for (const project of projects) {
     await access('public/images/'+project.image);
     bilingual(project.alt, project.slug+'.alt');
   }
+  https(projectRepository(project));
+  if (project.evidence) https(project.evidence);
   if (project.demo) https(project.demo);
 }
 for (const item of achievements) {

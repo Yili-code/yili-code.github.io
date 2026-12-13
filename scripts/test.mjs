@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { chromium } from 'playwright';
+import { projects } from '../src/data.ts';
 const require = createRequire(import.meta.url);
 const axe = require.resolve('axe-core/axe.min.js');
 const base = process.env.PREVIEW_URL || 'http://127.0.0.1:3000';
@@ -21,14 +22,16 @@ const paths = new Set(['/favicon.svg','/images/share.png','/sitemap.xml','/sitem
 try {
   await visit('/');
   await page.waitForURL('**/en/');
+  const routes=['','projects/','achievements/','about/','resume/','connect/',...projects.map(project=>'projects/'+project.slug+'/')];
   for(const lang of ['en','zh-tw']) {
-    for(const route of ['', 'projects/', 'achievements/', 'about/', 'resume/', 'connect/', 'projects/welfarebridge/', 'projects/crypto-flash/', 'projects/mnemosyne/', 'projects/promptkeep/']) {
+    for(const route of routes) {
       const path='/'+lang+'/'+route;
       await visit(path);
       assert.equal(await page.locator('h1').count(),1,path);
       assert.equal(await page.locator('html').getAttribute('lang'),lang==='en'?'en':'zh-TW',path);
       assert.equal(new URL(await page.locator('link[rel=canonical]').getAttribute('href')).pathname,path);
       assert.equal(await page.locator('link[rel=alternate][hreflang]').count(),3);
+      if(route==='projects/') assert.equal(await page.locator('.project-card').count(),projects.length);
       const links=await page.locator('a[href^="/"],img[src^="/"]').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')||node.getAttribute('src')));
       links.forEach(link=>paths.add(link));
       if(['','projects/','achievements/','resume/','connect/','projects/welfarebridge/'].includes(route)) {
@@ -48,9 +51,15 @@ try {
   }
   await visit('/en/projects/');
   await page.locator('[data-filter=category]').selectOption('Automation');
-  assert.equal(await page.locator('.project-card:visible').count(),2);
+  assert.equal(await page.locator('.project-card:visible').count(),projects.filter(project=>project.category==='Automation').length);
   await page.locator('[data-filter=status]').selectOption('Live demo');
   assert.equal(await page.locator('.project-card:visible').count(),0);
+  await page.locator('[data-filter=status]').selectOption('');
+  await page.locator('[data-search]').fill('News Agent RSS');
+  assert.deepEqual(await page.locator('.project-card:visible h3').allTextContents(),['News Agent']);
+  await visit('/zh-tw/projects/');
+  await page.locator('[data-search]').fill('書狀');
+  assert.deepEqual(await page.locator('.project-card:visible h3').allTextContents(),['CiteCheck']);
   await visit('/en/achievements/');
   await page.locator('#achievement-status').selectOption('Finalist');
   assert.equal(await page.locator('[data-achievement]:visible').count(),1);
@@ -98,7 +107,7 @@ try {
   assert.equal(missing.status(),404);
   const custom404=await context.request.get(new URL('/404.html',base).href);
   assert.match(await custom404.text(),/Page not found/);
-  console.log('Passed 20 localized routes, '+paths.size+' unique links/assets, both themes, WCAG scans, filters, clipboard, downloads and 8 viewport widths.');
+  console.log('Passed '+(routes.length*2)+' localized routes, '+paths.size+' unique links/assets, both themes, WCAG scans, filters, clipboard, downloads and 8 viewport widths.');
 } finally {
   await browser.close();
 }
