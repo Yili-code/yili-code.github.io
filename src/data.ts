@@ -19,7 +19,7 @@ type Project = {
 };
 export const projects: Project[] = [
   {
-    slug: 'welfarebridge', name: 'WelfareBridge', category: 'Civic tech', status: 'Prototype', repo: 'WelfareBridge', tags: ['Next.js', 'FastAPI', 'Python'],
+    slug: 'welfarebridge', name: 'WelfareBridge', category: 'Civic tech', status: 'Prototype', repo: 'WelfareBridge', image: 'welfarebridge-cover.webp', alt: ['Concept illustration of a teal bridge spanning a limestone channel', '概念插畫，青綠色拱橋跨越淺色石造水道'], tags: ['Next.js', 'FastAPI', 'Python'],
     summary: ['Find relevant welfare benefits and trace eligibility back to official sources.', '查找可能適用的福利補助，並回到官方來源確認資格。'],
     problem: ['Eligibility rules are spread across agencies, and people may not know what information they need before applying.', '資格規則分散在不同機關，申請者往往不清楚還需要準備哪些資訊。'],
     approach: ['The team combined search across collected official sources with a questionnaire and preliminary rules-based matching. Results preserve a path back to the source.', '團隊整合已收錄的官方資料、問卷與規則式初步媒合，讓使用者可以從結果回到原始公告。'],

@@ -7,9 +7,8 @@ const status=statuses.find(([value])=>value===project.status)!;
 ---
 <article class="project-card" data-category={project.category} data-status={project.status}>
   <a class="project-link" href={'/'+lang+'/projects/'+project.slug+'/'} aria-label={project.name}>
-    {(project.image || project.slug==='welfarebridge') && <div class:list={['project-visual',project.slug]}>
-      {project.image ? <img src={'/images/'+project.image} alt={localize(project.alt!,lang)} loading="lazy" decoding="async" /> :
-        <div class="welfare-visual" aria-hidden="true"><div class="welfare-icon">✳</div><b>WelfareBridge</b><div class="welfare-search"></div><div class="welfare-items"><i></i><i></i><i></i></div></div>}
+    {project.image && <div class:list={['project-visual',project.slug]}>
+      <img src={'/images/'+project.image} alt={localize(project.alt!,lang)} loading="lazy" decoding="async" />
     </div>}
     <div class="project-copy">
       <span class="project-meta">{localize(category,lang)} <span>·</span> {localize(status,lang)}</span>

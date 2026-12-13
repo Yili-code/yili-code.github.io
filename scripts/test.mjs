@@ -22,6 +22,13 @@ const paths = new Set(['/favicon.svg','/images/share.png','/sitemap.xml','/sitem
 try {
   await visit('/');
   await page.waitForURL('**/en/');
+  assert.equal(await page.locator('h1').textContent(),'Yili');
+  await page.evaluate(()=>window.scrollTo(0,600));
+  await page.waitForFunction(()=>Number.parseFloat(document.querySelector('.hero-background').style.getPropertyValue('--hero-scroll'))>0);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  assert.equal(await page.locator('.hero-background').evaluate(node=>window.getComputedStyle(node).transform),'none');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.evaluate(()=>window.scrollTo(0,0));
   const routes=['','projects/','achievements/','about/','resume/','connect/',...projects.map(project=>'projects/'+project.slug+'/')];
   for(const lang of ['en','zh-tw']) {
     for(const route of routes) {
