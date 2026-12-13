@@ -15,7 +15,7 @@ const description=t('Case studies in AI products, backend automation, and practi
     <label>{t('Category','類別')}<select data-filter="category"><option value="">{t('All categories','所有類別')}</option>{categories.map(option=><option value={option[0]}>{localize(option,lang)}</option>)}</select></label>
     <label>{t('Status','狀態')}<select data-filter="status"><option value="">{t('All statuses','所有狀態')}</option>{statuses.map(option=><option value={option[0]}>{localize(option,lang)}</option>)}</select></label>
   </div>
-  <p id="project-count" role="status" data-label={t('Projects shown','顯示作品數')}></p>
+  <p id="project-count" role="status" data-label={t('Projects shown','顯示作品數')} data-empty={t('No projects match both filters.','沒有同時符合兩項篩選條件的作品。')}></p>
   <div class="project-grid">{projects.map(project=><ProjectCard {project} {lang}/>)}</div>
 </section>
 </Shell>
@@ -27,6 +27,7 @@ const description=t('Case studies in AI products, backend automation, and practi
   filters.hidden=false;
   filters.addEventListener('change',()=>{
     for(const card of cards) card.hidden=controls.some(control=>control.value && card.dataset[control.dataset.filter!]!==control.value);
-    count.textContent=count.dataset.label+' · '+cards.filter(card=>!card.hidden).length;
+    const visible=cards.filter(card=>!card.hidden).length;
+    count.textContent=visible ? count.dataset.label+' · '+visible : count.dataset.empty!;
   });
 </script>
