@@ -23,11 +23,22 @@ try {
   await visit('/');
   await page.waitForURL('**/en/');
   assert.equal(await page.locator('h1').textContent(),'Yili');
+  const heroImage = page.locator('.hero-image');
+  await heroImage.evaluate(image=>image.decode());
+  assert.match(await heroImage.getAttribute('src'),/home-industrial-street/);
+  assert.equal(await page.locator('footer a[href="mailto:yili.code@gmail.com"]').count(),1);
   await page.evaluate(()=>window.scrollTo(0,600));
   await page.waitForFunction(()=>Number.parseFloat(document.querySelector('.site-background').style.getPropertyValue('--background-scroll'))>0);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   assert.equal(await page.locator('.site-background').evaluate(node=>window.getComputedStyle(node).transform),'none');
+  await page.waitForFunction(()=>document.querySelector('.home').style.getPropertyValue('--hero-advance')==='0px');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await visit('/en/');
+  await page.locator('#achievements .achievement-item.scroll-waiting').first().waitFor({state:'attached'});
+  const firstAchievement = page.locator('#achievements .achievement-item').first();
+  await firstAchievement.scrollIntoViewIfNeeded();
+  await page.waitForFunction(()=>!document.querySelector('#achievements .achievement-item').classList.contains('scroll-waiting'));
+  await page.waitForFunction(()=>Number(document.querySelector('.home-world').style.getPropertyValue('--world-entry'))>0);
   await page.evaluate(()=>window.scrollTo(0,0));
   await visit('/en/projects/welfarebridge/');
   await page.evaluate(()=>window.scrollTo(0,600));
@@ -49,13 +60,16 @@ try {
       }
       const links=await page.locator('a[href^="/"],img[src^="/"]').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')||node.getAttribute('src')));
       links.forEach(link=>paths.add(link));
-      if(['','projects/','resume/','connect/','projects/welfarebridge/'].includes(route)) {
+      if(['','projects/','about/','resume/','connect/','projects/welfarebridge/'].includes(route)) {
+        // Scan settled colors, independently of the scroll transition tested above.
+        await page.emulateMedia({reducedMotion:'reduce'});
         for(const mode of ['light','dark']) {
           await page.evaluate(theme=>document.documentElement.dataset.theme=theme,mode);
           await page.addScriptTag({path:axe});
           const violations=await page.evaluate(async()=> (await window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(({id,nodes})=>[id,nodes.map(node=>node.target)]));
           assert.deepEqual(violations,[],path+' '+mode+' accessibility');
         }
+        await page.emulateMedia({reducedMotion:'no-preference'});
       }
     }
   }
@@ -67,7 +81,7 @@ try {
   for(const lang of ['en','zh-tw']) {
     await visit('/'+lang+'/achievements/');
     await page.waitForURL('**/'+lang+'/#achievements');
-    assert.equal(await page.locator('#achievements .achievement-item').count(),5);
+    assert.equal(await page.locator('#achievements .achievement-item').count(),7);
     assert.equal(await page.locator('#achievement-status').count(),0);
     assert.match(await page.locator('#achievements').innerText(),/CiteCheck/);
     assert.match(await page.locator('#achievements').innerText(),/HandoffLock/);
@@ -84,7 +98,7 @@ try {
   await page.locator('#theme').click();
   for(const width of [320,360,390,768,1024,1280,1440,1920]) {
     await page.setViewportSize({width,height:900});
-    for(const route of ['/en/','/zh-tw/','/en/projects/','/zh-tw/connect/']) {
+    for(const route of ['/en/','/zh-tw/','/en/projects/','/zh-tw/projects/handofflock/','/zh-tw/connect/']) {
       await visit(route);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth), route+' overflow at '+width);
     }

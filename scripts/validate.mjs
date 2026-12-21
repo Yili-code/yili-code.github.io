@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { access } from 'node:fs/promises';
-import { achievements, airflow, categories, profile, projectRepository, projects, statuses } from '../src/data.ts';
+import { achievements, categories, profile, projectRepository, projects, statuses } from '../src/data.ts';
 
 function bilingual(value, field) {
   assert.equal(value.length, 2, field);
@@ -17,10 +17,7 @@ for (const project of projects) {
   assert.ok(categories.some(([category]) => category === project.category), project.category);
   assert.ok(statuses.some(([status]) => status === project.status), project.status);
   for(const key of ['summary','problem','approach','contribution','result']) bilingual(project[key],project.slug+'.'+key);
-  if (project.image) {
-    await access('public/images/'+project.image);
-    bilingual(project.alt, project.slug+'.alt');
-  }
+  await access('public/images/project-covers/'+project.slug+'.webp');
   https(projectRepository(project));
   if (project.evidence) https(project.evidence);
   if (project.demo) https(project.demo);
@@ -30,8 +27,8 @@ for (const item of achievements) {
   bilingual(item.status,'achievement status');
   bilingual(item.description,'achievement description');
   if (item.url) https(item.url);
+  if (item.projectSlug) assert.ok(slugs.has(item.projectSlug), item.projectSlug);
 }
 for (const field of ['title','introduction','school']) bilingual(profile[field],field);
 https(profile.github);
-https(airflow.url);
 console.log('Validated bilingual content, project slugs, categories, status values, images and source URL schemes.');

@@ -7,7 +7,7 @@ export const getStaticPaths=()=>languages.flatMap(lang=>(['about','resume','conn
 const {lang,section}=Astro.params as {lang:Language;section:typeof sections[number]};
 const t=(en:string,zh:string)=>localize([en,zh],lang);
 const copy = {
-  about: [t('About','關於我'),localize(profile.introduction,lang)],
+  about: [t('About','關於我'),localize(profile.school,lang)],
   resume: [t('Résumé','履歷'),localize(profile.title,lang)],
   connect: [t('Connect','聯絡我'),t('Open to backend engineering and AI product collaboration.','歡迎交流後端工程與 AI 產品合作。')],
 };
@@ -16,15 +16,43 @@ const contactUrl=new URL('/'+lang+'/connect/',Astro.site).href;
 ---
 <Shell {lang} {title} {description} path={section}>
 <section class:list={['wrap page-content', {'resume-page':section==='resume'}]}>
-  <header class="page-heading"><h1>{section==='resume' ? t(profile.name,profile.chineseName+'（'+profile.name+'）') : title}</h1><p>{description}</p>
+  <header class="page-heading"><h1>{section==='resume' ? t(profile.name,profile.chineseName+'（'+profile.name+'）') : title}</h1>{section!=='about' && <p>{description}</p>}
     {section==='resume' && <p class="resume-contact"><a href={'mailto:'+profile.email}>{profile.email}</a> <a href={profile.github}>GitHub</a></p>}
     {section==='resume' && <div class="buttons"><a class="button primary" href={'/resume/yili-'+lang+'.pdf'} download>{t('Download PDF','下載 PDF')} ↓</a><a class="button secondary" href={'/resume/yili-'+(lang==='en'?'zh-tw':'en')+'.pdf'} download>{t('繁體中文 PDF','English PDF')}</a></div>}
   </header>
-  {section==='about' && <div class="split-section"><h2>{t('Education','教育背景')}</h2><div><p>{localize(profile.school,lang)}</p><p>{t('My projects range from source-backed welfare discovery to Telegram workflows for market news and language learning. I’m interested in the product decisions that make AI output easier to verify and use.','我的作品涵蓋具來源佐證的福利查詢，以及透過 Telegram 提供的市場新聞與語言學習工具。我關注如何透過產品決策讓 AI 輸出更容易查證與使用。')}</p><a class="text-link" href={'/'+lang+'/projects/'}>{t('Explore projects','探索作品')} ↗</a></div></div>}
+  {section==='about' && <div class="about-content">
+    <section class="split-section" data-reveal>
+      <h2>{t('Education','教育背景')}</h2>
+      <div><p>{localize(profile.school,lang)}</p><p class="education-years">{localize(profile.educationYears,lang)}</p><p>{t('I work on backend and product engineering, especially data ingestion, persistent state, and recovering from failed deliveries.','我在專案裡主要做後端與產品開發，常處理資料擷取、狀態保存，以及訊息傳送失敗時怎麼復原。')}</p></div>
+    </section>
+    <section class="split-section" data-reveal>
+      <h2>{t('What I build','我的專案')}</h2>
+      <div>
+        <p>{t('For WelfareBridge, I worked with the team on the first profile and benefits guidance flow. I later contributed questionnaire schemas, assistant search, and checks on recommendations.','在 WelfareBridge，我和團隊一起做了初版個人資料與福利引導流程，後續也參與問卷資料結構、助理搜尋和推薦驗證。')}</p>
+        <p>{t('For Crypto Flash, I built the pipeline that turns live market news into Telegram alerts and digests. The work included keeping queues bounded, avoiding duplicate stories, and recovering from interrupted feeds.','在 Crypto Flash，我把即時市場新聞整理成 Telegram 提醒和摘要，實作了佇列容量限制、新聞去重，以及來源中斷後的復原流程。')}</p>
+        <a class="text-link" href={'/'+lang+'/projects/'}>{t('Explore projects','探索作品')}</a>
+      </div>
+    </section>
+    <section class="split-section" data-reveal>
+      <h2>{t('Community','社群活動')}</h2>
+      <div>
+        <p>{t('My community event registrations include FUTUREMODE Taiwan and DevFest Taipei, organized by GDG Taipei.', '我的社群活動報名紀錄包括 FUTUREMODE 台灣未來祭，以及 GDG Taipei 主辦的 DevFest Taipei。')}</p>
+        <a class="text-link" href={'/'+lang+'/#community'}>{t('Community participation','社群參與')}</a>
+      </div>
+    </section>
+    <section class="about-contact" data-reveal>
+      <h2>{t('Contact','聯絡方式')}</h2>
+      <ul class="about-links">
+        <li><a href={'mailto:'+profile.email}>{profile.email}</a></li>
+        <li><a href={profile.github}>GitHub</a></li>
+        <li><a href={profile.linkedin}>LinkedIn</a></li>
+      </ul>
+    </section>
+  </div>}
   {section==='resume' && <ResumeBody {lang}/>}
   {section==='connect' && <div class="contact-card">
     <div><h2>{lang==='en'?profile.name:profile.chineseName+' · '+profile.name}</h2><p>{localize(profile.title,lang)}</p>
-      <div class="buttons"><a class="button primary" href={'mailto:'+profile.email}>{t('Email Yili','寄信給 Yili')} ↗</a><a class="button secondary" href={profile.github}>GitHub ↗</a></div>
+      <div class="buttons"><a class="button primary" href={'mailto:'+profile.email}>{t('Email Yili','寄信給 Yili')}</a><a class="button secondary" href={profile.github}>GitHub</a></div>
       <div class="buttons"><button class="button secondary" id="copy-link" data-url={contactUrl} data-success={t('Link copied.','已複製連結。')} data-failure={t('Select the address below to copy it.','請選取下方網址以複製。')} hidden>{t('Copy link','複製連結')}</button><a class="button secondary" href="/yili.vcf" download>{t('Download vCard','下載 vCard')} ↓</a></div>
       <p id="copy-status" role="status"></p><a class="text-link" id="share-address" href={contactUrl} hidden>{contactUrl}</a>
     </div><div><img src={'/images/qr-'+lang+'.png'} alt={t('QR code for the English contact card','繁體中文聯絡名片的 QR Code')} width="146" height="146"/><a class="text-link" href={'/images/qr-'+lang+'.png'} download>{t('Download QR code','下載 QR Code')} ↓</a></div>
@@ -32,6 +60,9 @@ const contactUrl=new URL('/'+lang+'/connect/',Astro.site).href;
 </section>
 </Shell>
 <script>
+  import { revealOnScroll } from '../../scripts/page-scroll';
+  const about = document.querySelector<HTMLElement>('.about-content');
+  if (about) revealOnScroll(about);
   const copy=document.querySelector<HTMLButtonElement>('#copy-link');
   if(copy) {
     copy.hidden=false;

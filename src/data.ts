@@ -8,26 +8,28 @@ export const profile = {
   title: ['AI Product Builder & Computer Science Student', 'AI 產品開發者與資訊工程學生'] as Bilingual,
   introduction: ['I build AI products around real workflows, with a focus on reliable software and practical tools people can use.', '我從實際使用流程出發，打造可靠、好用的 AI 產品與軟體工具。'] as Bilingual,
   school: ['National Taiwan Ocean University · Computer Science and Engineering', '國立臺灣海洋大學 · 資訊工程學系'] as Bilingual,
+  educationYears: ['2024–2028 (expected graduation)', '2024–2028（預計畢業）'] as Bilingual,
   github: 'https://github.com/Yili-code',
+  linkedin: 'https://www.linkedin.com/in/%E5%BC%B5%E5%A3%B9%E7%90%86/',
   email: 'yili.code@gmail.com',
 };
 
 type Project = {
-  slug: string; name: string; category: 'Civic tech' | 'Automation' | 'Productivity' | 'Optimization' | 'Open source'; status: 'Prototype' | 'Self-hosted' | 'Live demo' | 'Runnable' | 'Pull request';
-  repo: string; evidence?: string; image?: string; alt?: Bilingual; demo?: string; tags: string[];
+  slug: string; name: string; category: 'Civic tech' | 'Automation' | 'Productivity' | 'Optimization' | 'Open source'; status: 'Prototype' | 'Self-hosted' | 'Live demo' | 'Runnable' | 'Pull request' | 'Discontinued';
+  repo: string; evidence?: string; demo?: string; tags: string[];
   summary: Bilingual; problem: Bilingual; approach: Bilingual; contribution: Bilingual; result: Bilingual;
 };
 export const projects: Project[] = [
   {
-    slug: 'welfarebridge', name: 'WelfareBridge', category: 'Civic tech', status: 'Prototype', repo: 'WelfareBridge', image: 'welfarebridge-cover.webp', alt: ['Concept illustration of a teal bridge spanning a limestone channel', '概念插畫，青綠色拱橋跨越淺色石造水道'], tags: ['Next.js', 'FastAPI', 'Python'],
-    summary: ['Find relevant welfare benefits and trace eligibility back to official sources.', '查找可能適用的福利補助，並回到官方來源確認資格。'],
+    slug: 'welfarebridge', name: 'WelfareBridge', category: 'Civic tech', status: 'Prototype', repo: 'WelfareBridge', tags: ['Next.js', 'FastAPI', 'Python'],
+    summary: ['Search welfare programs gathered from different agencies and verify eligibility against official sources.', '整合分散在各機關的福利補助，讓使用者在同一處查找，並回到官方來源確認資格。'],
     problem: ['Eligibility rules are spread across agencies, and people may not know what information they need before applying.', '資格規則分散在不同機關，申請者往往不清楚還需要準備哪些資訊。'],
     approach: ['The team combined search across collected official sources with a questionnaire and preliminary rules-based matching. Results preserve a path back to the source.', '團隊整合已收錄的官方資料、問卷與規則式初步媒合，讓使用者可以從結果回到原始公告。'],
     contribution: ['I built the initial profile and guidance flow with the team and later contributed questionnaire schemas, assistant search, and recommendation verification.', '我與團隊完成初版個人資料與引導流程，後續也提交了問卷資料結構、助理搜尋與推薦驗證相關改動。'],
     result: ['The repository documents local and Docker demos. Preliminary matches help users decide what to verify with the responsible agency.', '儲存庫提供本機及 Docker 示範。初步媒合協助使用者判斷應向承辦機關確認哪些條件。'],
   },
   {
-    slug: 'crypto-flash', name: 'Crypto Flash', category: 'Automation', status: 'Self-hosted', repo: 'Crypto-Flash', image: 'crypto-flash.png', alt: ['Crypto Flash alert in Telegram', 'Telegram 中的 Crypto Flash 新聞提醒'], tags: ['Python', 'Gemini', 'Telegram'],
+    slug: 'crypto-flash', name: 'Crypto Flash', category: 'Automation', status: 'Self-hosted', repo: 'Crypto-Flash', tags: ['Python', 'Gemini', 'Telegram'],
     summary: ['Turn a stream of crypto and macro news into timely Telegram alerts and daily briefings.', '將加密貨幣與總體經濟新聞整理成 Telegram 即時提醒與每日摘要。'],
     problem: ['High-volume news feeds make it hard to see what changed and why it matters while the event is still fresh.', '即時新聞量大，讀者很難在事件剛發生時掌握變化與重要性。'],
     approach: ['Fuse WebSocket and RSS inputs, filter and deduplicate before the model call, then send compact alerts or a scheduled digest.', '整合 WebSocket 與 RSS，先過濾及去重，再呼叫模型並發送精簡提醒或定時摘要。'],
@@ -35,7 +37,7 @@ export const projects: Project[] = [
     result: ['The public project documents operation in a small Telegram group and shows actual alert and briefing formats.', '公開專案記錄了小型 Telegram 群組的運行情境，也展示實際提醒與摘要格式。'],
   },
   {
-    slug: 'mnemosyne', name: 'Mnemosyne', category: 'Automation', status: 'Self-hosted', repo: 'Mnemosyne', image: 'mnemosyne-review.png', alt: ['Vocabulary review card with three recall ratings', '提供三種回想等級的單字複習卡'], tags: ['Python', 'Firestore', 'Cloud Tasks'],
+    slug: 'mnemosyne', name: 'Mnemosyne', category: 'Automation', status: 'Self-hosted', repo: 'Mnemosyne', tags: ['Python', 'Firestore', 'Cloud Tasks'],
     summary: ['Turn a word lookup into a vocabulary card and bring it back at the right time for recall.', '把一次查單字變成可複習的單字卡，依回想情況安排下一次複習。'],
     problem: ['Looking up an unfamiliar English word is quick. Remembering it later takes repeated recall.', '查到陌生英文單字很快，日後能想起來則需要反覆練習回想。'],
     approach: ['Generate schema-validated cards with Gemini and schedule due reviews based on Hard, Good, or Easy ratings.', '使用 Gemini 產生經資料結構驗證的單字卡，依困難、普通或簡單三個回想等級排程複習。'],
@@ -43,7 +45,7 @@ export const projects: Project[] = [
     result: ['An owner-operated alpha demonstrates the full lookup and review loop. Learning outcomes remain to be measured.', '自用 Alpha 版本已串起查詢到複習的流程，學習成效仍待量測。'],
   },
   {
-    slug: 'promptkeep', name: 'PromptKeep', category: 'Productivity', status: 'Live demo', repo: 'PromptKeep', image: 'promptkeep.png', alt: ['PromptKeep resource library interface', 'PromptKeep 資源庫介面'], demo: 'https://promptkeep-f16cc.firebaseapp.com', tags: ['TypeScript', 'Firebase', 'PWA'],
+    slug: 'promptkeep', name: 'PromptKeep', category: 'Productivity', status: 'Live demo', repo: 'PromptKeep', demo: 'https://promptkeep-f16cc.firebaseapp.com', tags: ['TypeScript', 'Firebase', 'PWA'],
     summary: ['A private library for reusable prompts, templates, and links, with Google sign-in and cloud sync.', '透過 Google 登入與雲端同步，集中管理可重用的提示詞、範本與連結。'],
     problem: ['Frequently reused instructions and links get buried across chats, notes, and browser bookmarks.', '經常重用的指令與連結容易散落在聊天、筆記和瀏覽器書籤裡。'],
     approach: ['Keep reusable prompts and resources in separate libraries, support optional placeholders, and copy the prompt body with one action.', '將提示詞與連結分開管理，支援選填參數，並可一鍵複製提示詞正文。'],
@@ -52,7 +54,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'roleweave', name: 'RoleWeave', category: 'Optimization', status: 'Live demo', repo: 'Role-Weave', demo: 'https://roleweave-hiuy.onrender.com/',
-    image: 'roleweave.png', alt: ['Comparison of assignments before and after an approved role split', '核准拆分角色前後的分工比較'], tags: ['Python', 'OR-Tools', 'CP-SAT'],
+    tags: ['Python', 'OR-Tools', 'CP-SAT'],
     summary: ['Assign volunteer tasks under staffing constraints and find coverage when someone drops out.', '在資格與人力限制下安排志工分工，並在有人退出時重新媒合。'],
     problem: ['A volunteer’s withdrawal can leave a critical task uncovered and force coordinators to revisit the whole roster.', '志工臨時退出可能讓關鍵任務無人接手，也可能迫使協調者重新安排全隊。'],
     approach: ['Turn approved role splits, availability, qualifications, consent, and staffing requirements into constraints, then use CP-SAT to find a feasible assignment.', '將已核准的角色拆分、可出席時段、資格、同意與最低人力轉成限制，再以 CP-SAT 求出可行分工。'],
@@ -60,15 +62,15 @@ export const projects: Project[] = [
     result: ['The documented synthetic examples show how approved splits and coverage changes affect an assignment. The examples illustrate model behavior.', '公開的合成範例展示核准拆分與接班安排如何改變分工，供檢視模型行為。'],
   },
   {
-    slug: 'citechecker', name: 'CiteCheck', category: 'Civic tech', status: 'Prototype', repo: 'wei0731-95/citechecker', image: 'citechecker.png', alt: ['CiteCheck project banner showing four citation review outcomes', '顯示四種引用查核結果的 CiteCheck 專案橫幅'], tags: ['Python', 'SQLite FTS5', 'Docker'],
+    slug: 'citechecker', name: 'CiteCheck', category: 'Civic tech', status: 'Prototype', repo: 'wei0731-95/citechecker', tags: ['Python', 'SQLite FTS5', 'Docker'],
     summary: ['Check Taiwanese legal brief citations against statutes and Supreme Court civil decisions.', '對照法條與最高法院民事裁判，查核台灣法律書狀中的引用。'],
     problem: ['A citation can point to a real judgment while quoting it incorrectly or attributing the wrong view to the court.', '即使引用的裁判確實存在，書狀仍可能引錯原文，或把其他當事人的主張誤當成法院見解。'],
     approach: ['Look up citation identifiers, compare quoted passages with original text, and return source excerpts and links for human review.', '查找引文的字號與條號、比對原始段落，並附上來源原文與連結供人工查核。'],
     contribution: ['I took part in the NextWave team entry for a legal-brief citation checker. The linked public repository documents the project implementation.', '我參與 NextWave 法創黑客松的書狀引用查證團隊作品。連結中的公開儲存庫記載專案實作。'],
-    result: ['The team qualified for the 2026 NextWave AI Legal Hackathon finals and has yet to compete in the final round.', '團隊作品已入圍 2026 NextWave AI 法創黑客松決賽，目前尚未參加決賽。'],
+    result: ['The team qualified for the upcoming final round of the 2026 NextWave AI Legal Hackathon.', '團隊作品已入圍 2026 NextWave AI 法創黑客松，決賽待進行。'],
   },
   {
-    slug: 'chronos', name: 'Chronos', category: 'Productivity', status: 'Self-hosted', repo: 'Chronos', tags: ['Python', 'Gemini', 'Telegram', 'SQLite'],
+    slug: 'chronos', name: 'Chronos', category: 'Productivity', status: 'Discontinued', repo: 'Chronos', tags: ['Python', 'Gemini', 'Telegram', 'SQLite'],
     summary: ['Capture tasks in plain Chinese or English and manage due dates from Telegram.', '用自然語言把中英文訊息轉成待辦，並在 Telegram 中管理期限。'],
     problem: ['When a reminder arrives in chat, moving it into a separate task list takes time and can lose context.', '提醒從聊天中出現時，把它轉錄到另一套待辦工具既費工，也容易漏掉脈絡。'],
     approach: ['Use natural-language parsing to capture or edit tasks, with explicit Telegram commands for common actions and a scheduled digest for unfinished items.', '用自然語言新增或編輯待辦，搭配 Telegram 指令處理常見操作，並定時彙整未完成項目。'],
@@ -85,30 +87,12 @@ export const projects: Project[] = [
     result: ['The public preview lets visitors compare what can be cleared and what remains outstanding under different budgets.', '公開預覽可比較不同預算下能結清的金額與未結餘額。'],
   },
   {
-    slug: 'news-agent', name: 'News Agent', category: 'Automation', status: 'Self-hosted', repo: 'News-Agent', image: 'news-brief.png', alt: ['Example of an AI and engineering news briefing in Telegram', 'Telegram 的 AI 與軟體工程新聞短報範例'], tags: ['Python', 'RSS', 'Gemini', 'GitHub Actions'],
+    slug: 'news-agent', name: 'News Agent', category: 'Automation', status: 'Self-hosted', repo: 'News-Agent', tags: ['Python', 'RSS', 'Gemini', 'GitHub Actions'],
     summary: ['Turn AI and software RSS feeds into a single short Telegram brief.', '將 AI 與軟體工程的 RSS 訊息濃縮成一則 Telegram 短報。'],
     problem: ['Several news feeds can surface the same story, making it harder to identify what is worth reading.', '多個新聞來源可能反覆出現同一個題材，讓真正值得讀的資訊更難被找到。'],
     approach: ['Collect RSS metadata, filter recent duplicate topics, and use Gemini to select and explain one story in a 60–90-word brief.', '擷取 RSS 中繼資料、排除近期重複題材，透過 Gemini 選出一則並整理成 60–90 個英文字的短報。'],
     contribution: ['I published the Python automation and its scheduled GitHub Actions workflow for a configured Telegram chat.', '我公開了 Python 自動化與 GitHub Actions 排程，讓簡報可發送到設定好的 Telegram 聊天室。'],
     result: ['The repository documents the pipeline, setup and output format for a single configured chat.', '儲存庫記錄了單一聊天室的處理流程、設定方式與輸出格式。'],
-  },
-  {
-    slug: 'packmom', name: 'PackMom', category: 'Productivity', status: 'Live demo', repo: 'PackMom',
-    demo: 'https://yili-code.github.io/PackMom/', image: 'packmom.png', alt: ['PackMom travel checklist with categorized items on mobile', 'PackMom 手機版旅行清單，物品依分類排列'], tags: ['PWA', 'Service Worker', 'Browser storage'],
-    summary: ['Keep reusable travel packing checklists available offline.', '使用可重複套用的旅行打包清單，離線也能繼續勾選。'],
-    problem: ['Packing lists are easy to forget, and recreating the same categories for every trip takes time.', '出門時容易漏帶東西，每次旅行重新整理相同的物品分類也很花時間。'],
-    approach: ['Keep trip templates and checklist state in the browser, with an installable PWA and offline support after the first load.', '把旅程模板與清單狀態保存在瀏覽器，提供可安裝的 PWA，首次載入後也能離線使用。'],
-    contribution: ['I built the checklist for family trips and published it as a standalone web app.', '我先為家庭旅行製作這套清單，再將它公開為獨立網頁應用。'],
-    result: ['The public app works without accounts or a backend. Checklist data remains in the browser where it was created.', '公開版本不需註冊或後端服務，清單資料留在建立它的瀏覽器中。'],
-  },
-  {
-    slug: 'dynamic-clock', name: 'Dynamic Clock', category: 'Productivity', status: 'Runnable', repo: 'Dynamic-Clock',
-    tags: ['Electron', 'JavaScript', 'Desktop'],
-    summary: ['A transparent desktop clock with local time and UTC display.', '可在本地時間與 UTC 之間切換的透明桌面時鐘。'],
-    problem: ['A small always-visible clock is useful when working across time zones without opening a separate dashboard.', '跨時區工作時，需要一個隨時可見、能快速確認時間的小工具。'],
-    approach: ['Use a draggable transparent Electron window with 12- or 24-hour modes and locally saved preferences.', '以可拖曳的透明 Electron 視窗呈現時間，支援 12 或 24 小時制並在本機保存偏好。'],
-    contribution: ['I published the Electron app with local and UTC modes and resynchronization when the hidden window returns.', '我公開了 Electron 應用，支援本地時間與 UTC，視窗重新顯示時也會同步時間。'],
-    result: ['The repository provides instructions for running the desktop widget on Windows, macOS, and Linux.', '儲存庫提供在 Windows、macOS 與 Linux 上執行桌面小工具的說明。'],
   },
   {
     slug: 'kairos', name: 'Kairos', category: 'Automation', status: 'Prototype', repo: 'Kairos', tags: ['Python', 'Telegram', 'Threads API'],
@@ -119,13 +103,13 @@ export const projects: Project[] = [
     result: ['The repository describes the discovery and review flows. Threads search requires access to the relevant API permissions.', '儲存庫說明了蒐集與審閱流程，Threads 搜尋須取得對應 API 權限。'],
   },
   {
-    slug: 'apache-airflow', name: 'Apache Airflow', category: 'Open source', status: 'Pull request', repo: 'apache/airflow',
-    evidence: 'https://github.com/apache/airflow/pull/77554', tags: ['React', 'TypeScript', 'Open source'],
-    summary: ['Proposed a fix to keep task instance notes synchronized after navigation.', '提出修正，讓 Apache Airflow 的任務執行個體備註在切換頁面後保持同步。'],
-    problem: ['The task instance note editor could display an outdated note after switching between task instances.', '在不同任務執行個體間切換時，備註編輯器可能顯示上一個項目的內容。'],
-    approach: ['Synchronize the editor with the task instance shown in the current view.', '讓編輯器內容與目前畫面所對應的任務執行個體同步更新。'],
-    contribution: ['I reviewed the AI-assisted UI fix and submitted Apache Airflow pull request #77554.', '我審閱 AI 協作產生的介面修正，並提交 Apache Airflow PR #77554。'],
-    result: ['The proposed change can be reviewed on GitHub. The pull request is open and has not been merged.', '可在 GitHub 查閱修改內容，該 Pull Request 仍開放審查、尚未合併。'],
+    slug: 'handofflock', name: 'HandoffLock', category: 'Automation', status: 'Prototype', repo: 'HandoffLock',
+    tags: ['Python', 'SQLite', 'Multi-agent workflows'],
+    summary: ['Keep human-approved permissions in force when AI agents share work and use tools.', '讓 AI 代理在交接任務與使用工具時，遵守經人工核准的權限。'],
+    problem: ['Agents in a shared workflow may handle sensitive data or use tools with real effects. A downstream agent should only receive permissions that the upstream agent can delegate.', '多代理工作流程可能涉及敏感資料或會產生實際影響的工具。下游代理只能取得上游代理有權委派的權限。'],
+    approach: ['Check the active policy at data access, task handoff, and tool execution. Require human approval before a policy becomes active.', '在資料存取、任務交接與工具執行時檢查生效中的政策，並在政策啟用前要求人工核准。'],
+    contribution: ['I worked on the team prototype and published its implementation, documentation, and reproducible demonstrations.', '我參與團隊原型開發，並公開實作、技術文件與可重現的示範。'],
+    result: ['The Python prototype includes an offline walkthrough using synthetic data and simulated tool actions.', 'Python 原型提供離線示範，使用合成資料和模擬工具操作。'],
   },
 ];
 export const featuredProjects = projects.filter(({slug}) => ['welfarebridge', 'crypto-flash', 'roleweave', 'citechecker'].includes(slug));
@@ -161,9 +145,9 @@ export const categories = [
   ['Civic tech', '公民科技'], ['Automation', '自動化'], ['Productivity', '生產力'], ['Optimization', '最佳化'], ['Open source', '開源貢獻'],
 ] as const;
 export const statuses = [
-  ['Prototype', '原型'], ['Self-hosted', '自行部署'], ['Live demo', '線上展示'], ['Runnable', '可執行'], ['Pull request', '已提交 PR'],
+  ['Prototype', '原型'], ['Self-hosted', '自行部署'], ['Live demo', '線上展示'], ['Runnable', '可執行'], ['Discontinued', '已停止開發'], ['Pull request', '已提交 PR'],
 ] as const;
-export type Achievement = { name: Bilingual; status: Bilingual; description: Bilingual; url?: string; featuredName?: string };
+export type Achievement = { name: Bilingual; status: Bilingual; description: Bilingual; url?: string; featuredName?: string; projectSlug?: string };
 export const achievements: Achievement[] = [
   {
     featuredName: 'WelfareBridge',
@@ -176,13 +160,20 @@ export const achievements: Achievement[] = [
     featuredName: 'CiteCheck',
     name: ['2026 NextWave AI Legal Hackathon · CiteCheck', '2026 NextWave AI 法創黑客松 · 法現問題（CiteCheck）'],
     status: ['Finalist', '決賽入圍'],
-    description: ['The team qualified for the finals with its legal-brief citation checker. The team has yet to compete in the final round.', '團隊以 AI 書狀引用查證系統入圍決賽，目前尚未參加決賽。'],
+    description: ['The team’s legal citation checker qualified for the upcoming final round.', '團隊以 AI 書狀引用查證系統入圍，決賽待進行。'],
   },
   {
     featuredName: 'HandoffLock',
-    name: ['HandoffLock', 'HandoffLock'],
-    status: ['Finalist', '決賽入圍'],
-    description: ['The team qualified for the finals and has yet to compete in the final round.', '團隊已入圍決賽，目前尚未參加決賽。'],
+    projectSlug: 'handofflock',
+    name: ['2026 National AI Project Competition · HandoffLock', '2026 全國 AI 專題創意競賽 · HandoffLock'],
+    status: ['Honorable Mention', '佳作'],
+    description: ['Honorable Mention in the Information and Electrical Engineering category at National University of Tainan.', '於國立臺南大學舉辦的競賽中獲得資電領域組佳作。'],
+  },
+  {
+    featuredName: 'AI Enterprise Innovation Bootcamp',
+    name: ['2026 AI Enterprise Innovation Bootcamp', '2026 AI 企業創新實戰營'],
+    status: ['Special Award', '特別獎'],
+    description: ['I submitted a proposal at the November 22 bootcamp, advanced to the second round, and ultimately received a Special Award.', '參加 11 月 22 日的實戰營，完成提案並入圍複選，最終獲得特別獎。'],
   },
   {
     name: ['2026 NextWave AI Legal Hackathon · PreHire Evidence', '2026 NextWave AI 法創黑客松 · PreHire Evidence'],
@@ -191,8 +182,33 @@ export const achievements: Achievement[] = [
   },
 ];
 export const selectedAchievements = achievements.filter(item => item.featuredName);
-export const airflow = {
-  title: ['Apache Airflow · Task instance notes', 'Apache Airflow · 任務執行個體備註'] as Bilingual,
-  summary: ['Opened a pull request to synchronize task instance notes after navigation in the Airflow interface. Review is ongoing.', '提交 Pull Request，讓 Airflow 介面在頁面切換後同步任務執行個體備註。目前仍在審查。'] as Bilingual,
-  url: 'https://github.com/apache/airflow/pull/77554',
-};
+
+
+export const competitionSetbacks = [
+  {
+    slug: 'roleweave',
+    name: ['2026 Three Acts of Goodness AI Innovation Competition · RoleWeave', '2026 三好 AI 創新應用競賽 · RoleWeave'],
+    status: ['Not selected', '落選'],
+    description: ['I submitted a volunteer scheduling prototype that adjusts assignments when a volunteer drops out.', '我以志工排班原型參賽，示範志工臨時退出時如何重新安排分工。'],
+  },
+  {
+    slug: 'cleargraph',
+    name: ['Dev3pack Global Hackathon 2026 · ClearGraph', '2026 Dev3pack Global Hackathon · ClearGraph'],
+    status: ['Not selected', '落選'],
+    description: ['I submitted a prototype that proposes shared-debt settlements within each participant’s payment budget.', '我以團體債務結算原型參賽，示範如何在各人的付款預算內提出結算方案。'],
+  },
+] as const;
+
+
+export const communityParticipation = [
+  {
+    name: ['FUTUREMODE 2026', '2026 FUTUREMODE 台灣未來祭'],
+    description: ['Technology and creative community festival · September 4–6, 2026.', '科技與創意交流活動，2026 年 9 月 4 至 6 日。'],
+    status: ['Ticket confirmed', '已取得門票'],
+  },
+  {
+    name: ['DevFest Taipei 2026 · GDG Taipei', 'DevFest Taipei 2026 · GDG Taipei'],
+    description: ['Developer conference organized by GDG Taipei on December 13, 2026.', '2026 年 12 月 13 日由 GDG Taipei 主辦的開發者交流活動。'],
+    status: ['Registration confirmed', '已確認報名'],
+  },
+] as const;

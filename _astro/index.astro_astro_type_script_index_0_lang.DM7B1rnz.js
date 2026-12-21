@@ -1,0 +1,1 @@
+import{n as e,t}from"./page-scroll.BzfLUeYa.js";var n=document.querySelector(`.home`);n&&(e(n,`[data-reveal], .project-card`),t(n));
