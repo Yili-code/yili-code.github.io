@@ -7,7 +7,7 @@ const t=(en:string,zh:string)=>localize([en,zh],lang);
 <div class="resume-sheet">
   <section>
     <h2>{t('Education','學歷')}</h2>
-    <p>{localize(profile.school,lang)}</p><p class="education-years">{localize(profile.educationYears,lang)}</p>
+    <p>{localize(profile.school,lang)} · {localize(profile.educationYears,lang)}</p>
   </section>
   <section>
     <h2>{t('Technical skills','技術能力')}</h2>
