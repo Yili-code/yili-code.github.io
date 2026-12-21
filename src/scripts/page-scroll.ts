@@ -49,11 +49,11 @@ export function mountWorldScroll(home: HTMLElement) {
     const heroBottom = hero.getBoundingClientRect().bottom + scrollY;
     const afterHero = Math.max(0, scrollY - heroBottom + viewport * .74);
     const route = clamp(afterHero / Math.max(viewport, home.scrollHeight - hero.offsetHeight));
-    const coast = clamp((route - .24) / .56);
+    const canal = clamp((route - .24) / .56);
     world.style.setProperty('--world-entry', String(motion.matches ? 1 : clamp(afterHero / (viewport * .62))));
-    world.style.setProperty('--coast', String(motion.matches ? 0 : coast));
-    world.style.setProperty('--valley-shift', motion.matches ? '0px' : `${-route * 150}px`);
-    world.style.setProperty('--coast-shift', motion.matches ? '0px' : `${-coast * 100}px`);
+    world.style.setProperty('--canal', String(motion.matches ? 0 : canal));
+    world.style.setProperty('--yards-shift', motion.matches ? '0px' : `${-route * 150}px`);
+    world.style.setProperty('--canal-shift', motion.matches ? '0px' : `${-canal * 100}px`);
     world.style.setProperty('--world-zoom', motion.matches ? '1' : String(1 + route * .18));
     home.style.setProperty('--hero-advance', motion.matches ? '0px' : `${Math.min(145, scrollY * .22)}px`);
   };

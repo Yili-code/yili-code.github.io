@@ -11,27 +11,26 @@ const welfarebridge=projects.find(project=>project.slug==='welfarebridge')!;
 <Shell lang={lang} title={localize(profile.title,lang)} description={localize(profile.introduction,lang)} cinematic>
   <div class="home">
     <div class="home-world" aria-hidden="true">
-      <picture class="world-layer world-valley">
-        <source media="(max-width: 760px)" srcset="/images/world-valley-small.webp" />
-        <img src="/images/world-valley.webp" width="1440" height="810" alt="" decoding="async" />
+      <picture class="world-layer world-yards">
+        <source media="(max-width: 760px)" srcset="/images/world-yards-small.webp" />
+        <img src="/images/world-yards.webp" width="1440" height="810" alt="" decoding="async" />
       </picture>
-      <picture class="world-layer world-coast">
-        <source media="(max-width: 760px)" srcset="/images/world-coast-small.webp" />
-        <img src="/images/world-coast.webp" width="1440" height="810" alt="" decoding="async" />
+      <picture class="world-layer world-canal">
+        <source media="(max-width: 760px)" srcset="/images/world-canal-small.webp" />
+        <img src="/images/world-canal.webp" width="1440" height="810" alt="" decoding="async" />
       </picture>
     </div>
     <section class="hero-stage" aria-labelledby="intro-title">
       <div class="hero-backdrop" aria-hidden="true">
         <picture>
-          <source media="(max-width: 760px)" srcset="/images/home-filaments-small.webp" />
-          <img class="hero-image" src="/images/home-filaments.webp" width="1672" height="941" alt="" fetchpriority="high" />
+          <source media="(max-width: 760px)" srcset="/images/home-industrial-street-small.webp" />
+          <img class="hero-image" src="/images/home-industrial-street.webp" width="1600" height="900" alt="" fetchpriority="high" />
         </picture>
-        <canvas class="hero-orbit"></canvas>
       </div>
       <div class="hero-layout wrap">
         <div class="hero-copy">
           <h1 id="intro-title">{profile.name}</h1>
-          <h2>{t('I build AI tools for everyday work.','為日常工作打造 AI 工具。')}</h2>
+          <h2>{lang === 'zh-tw' ? <><span class="hero-phrase">為日常工作打造</span> <span class="hero-phrase">AI 工具。</span></> : 'I build AI tools for everyday work.'}</h2>
           <p class="hero-description">{t('Computer science student in Taiwan. I build software that makes messy information easier to act on.','我是在台灣就讀資訊工程的學生，專注於用軟體把複雜資訊轉化成可採取的下一步。')}</p>
           <div class="buttons">
             <a class="button primary" href="#selected-work">{t('Explore my work','探索作品')}</a>
@@ -87,11 +86,7 @@ const welfarebridge=projects.find(project=>project.slug==='welfarebridge')!;
 
 <script>
   import { revealOnScroll, mountWorldScroll } from '../../scripts/page-scroll';
-  import { mountHeroScene } from '../../scripts/hero-scene';
 
-  const stage = document.querySelector<HTMLElement>('.hero-stage');
-  const canvas = stage?.querySelector<HTMLCanvasElement>('.hero-orbit');
-  if (stage && canvas) mountHeroScene(stage, canvas);
   const home = document.querySelector<HTMLElement>('.home');
   if (home) {
     revealOnScroll(home, '[data-reveal], .project-card');
