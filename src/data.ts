@@ -172,7 +172,7 @@ export const achievements: Achievement[] = [
     featuredName: 'AI Enterprise Innovation Bootcamp',
     name: ['2026 AI Enterprise Innovation Bootcamp', '2026 AI 企業創新實戰營'],
     status: ['Special Award', '特別獎'],
-    description: ['Received a Special Award at the bootcamp.', '於實戰營獲得特別獎。'],
+    description: ['I submitted a proposal at the November 22 bootcamp, advanced to the second round, and ultimately received a Special Award.', '參加 11 月 22 日的實戰營，完成提案並入圍複選，最終獲得特別獎。'],
   },
   {
     name: ['2026 NextWave AI Legal Hackathon · PreHire Evidence', '2026 NextWave AI 法創黑客松 · PreHire Evidence'],
@@ -201,11 +201,13 @@ export const competitionSetbacks = [
 
 export const communityParticipation = [
   {
-    name: ['2026 AI Enterprise Innovation Bootcamp', '2026 AI 企業創新實戰營'],
-    description: ['I attended the November 22 bootcamp and submitted a proposal that advanced to the second round.', '參加 11 月 22 日的企業創新實戰營，完成提案並入圍複選。'],
+    name: ['FUTUREMODE 2026', '2026 FUTUREMODE 台灣未來祭'],
+    description: ['Technology and creative community festival · September 4–6, 2026.', '科技與創意交流活動，2026 年 9 月 4 至 6 日。'],
+    status: ['Ticket confirmed', '已取得門票'],
   },
   {
-    name: ['Dev3pack Global Hackathon · October 2026', 'Dev3pack 全球黑客松 · 2026 年 10 月'],
-    description: ['I built ClearGraph, an interactive prototype for splitting group debts when each participant has a different payment budget.', '以 ClearGraph 參賽，製作可操作的結算原型，探索團員付款預算不同時如何清償團體債務。'],
+    name: ['DevFest Taipei 2026 · GDG Taipei', 'DevFest Taipei 2026 · GDG Taipei'],
+    description: ['Developer conference organized by GDG Taipei on December 13, 2026.', '2026 年 12 月 13 日由 GDG Taipei 主辦的開發者交流活動。'],
+    status: ['Registration confirmed', '已確認報名'],
   },
 ] as const;

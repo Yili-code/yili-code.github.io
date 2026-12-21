@@ -42,6 +42,12 @@ try {
   await page.waitForTimeout(160);
   assert.equal(await heroCanvas.evaluate(canvas=>canvas.toDataURL()),reducedFrame);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await visit('/en/');
+  await page.locator('#achievements .achievement-item.scroll-waiting').first().waitFor({state:'attached'});
+  const firstAchievement = page.locator('#achievements .achievement-item').first();
+  await firstAchievement.scrollIntoViewIfNeeded();
+  await page.waitForFunction(()=>!document.querySelector('#achievements .achievement-item').classList.contains('scroll-waiting'));
+  await page.waitForFunction(()=>Number(document.querySelector('.home-world').style.getPropertyValue('--world-entry'))>0);
   await page.evaluate(()=>window.scrollTo(0,0));
   await visit('/en/projects/welfarebridge/');
   await page.evaluate(()=>window.scrollTo(0,600));
@@ -63,13 +69,16 @@ try {
       }
       const links=await page.locator('a[href^="/"],img[src^="/"]').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')||node.getAttribute('src')));
       links.forEach(link=>paths.add(link));
-      if(['','projects/','resume/','connect/','projects/welfarebridge/'].includes(route)) {
+      if(['','projects/','about/','resume/','connect/','projects/welfarebridge/'].includes(route)) {
+        // Scan settled colors, independently of the scroll transition tested above.
+        await page.emulateMedia({reducedMotion:'reduce'});
         for(const mode of ['light','dark']) {
           await page.evaluate(theme=>document.documentElement.dataset.theme=theme,mode);
           await page.addScriptTag({path:axe});
           const violations=await page.evaluate(async()=> (await window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(({id,nodes})=>[id,nodes.map(node=>node.target)]));
           assert.deepEqual(violations,[],path+' '+mode+' accessibility');
         }
+        await page.emulateMedia({reducedMotion:'no-preference'});
       }
     }
   }

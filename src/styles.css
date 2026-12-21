@@ -292,3 +292,63 @@ nav a[aria-current=page]::after{content:"";position:absolute;height:2px;bottom:1
 .about-content .split-section { grid-template-columns: minmax(120px,.42fr) minmax(0,1fr); }
 .about-links { display: flex; flex-wrap: wrap; gap: 12px 18px; }
 @media(max-width:620px){.about-content .split-section{grid-template-columns:1fr}}
+
+.home .achievement-item {
+  padding: 13px 16px 17px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.home .achievement-list { column-gap: clamp(24px, 5vw, 72px); }
+.home .project-card { border: 0; }
+.home .hero-feature { border-color: transparent; }
+.home .hero-feature:hover { background: #202d34; }
+
+.scroll-reveal {
+  transition: opacity 560ms ease, transform 640ms cubic-bezier(.2,.65,.3,1);
+}
+.scroll-waiting { opacity: 0; transform: translateY(24px); }
+.scroll-reveal:focus-within { opacity: 1; transform: none; transition: none; }
+
+.home-world {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: calc(var(--world-entry, 0) * .29);
+}
+:root[data-theme=dark] .home-world { opacity: calc(var(--world-entry, 0) * .64); }
+.world-layer {
+  position: absolute;
+  inset: -14% -7% -22%;
+  display: block;
+}
+.world-layer img { height: 100%; width: 100%; object-fit: cover; }
+.world-valley {
+  transform: translateY(var(--valley-shift, 0px)) scale(var(--world-zoom, 1));
+}
+.world-coast {
+  opacity: var(--coast, 0);
+  transform: translateY(var(--coast-shift, 0px)) scale(var(--world-zoom, 1));
+}
+.home-world::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,var(--bg),transparent 82%),
+              linear-gradient(0deg,var(--bg),transparent 27%);
+}
+.home .hero-image { transform: translateY(var(--hero-advance, 0px)); }
+
+.about-content { gap: clamp(30px, 7vh, 76px); }
+.about-content .split-section { padding-block-start: 20px; }
+.about-content .split-section:first-child { min-height: clamp(170px, 31svh, 320px); }
+.about-contact { padding-block-start: 22px; border-top: 1px solid var(--line); }
+.about-contact h2 { font-size: clamp(20px, 2.2vw, 28px); margin: 0 0 13px; }
+.about-links { list-style: none; padding: 0; margin: 0; }
+.about-links a { color: var(--link); text-decoration: underline; text-underline-offset: .22em; }
+
+@media (prefers-reduced-motion: reduce), print {
+  .scroll-reveal,.scroll-waiting { opacity: 1; transform: none; transition: none; }
+}
