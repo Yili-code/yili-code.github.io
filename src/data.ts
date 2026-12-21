@@ -8,6 +8,7 @@ export const profile = {
   title: ['AI Product Builder & Computer Science Student', 'AI 產品開發者與資訊工程學生'] as Bilingual,
   introduction: ['I build AI products around real workflows, with a focus on reliable software and practical tools people can use.', '我從實際使用流程出發，打造可靠、好用的 AI 產品與軟體工具。'] as Bilingual,
   school: ['National Taiwan Ocean University · Computer Science and Engineering', '國立臺灣海洋大學 · 資訊工程學系'] as Bilingual,
+  educationYears: ['2024–2028 (expected graduation)', '2024–2028（預計畢業）'] as Bilingual,
   github: 'https://github.com/Yili-code',
   linkedin: 'https://www.linkedin.com/in/%E5%BC%B5%E5%A3%B9%E7%90%86/',
   email: 'yili.code@gmail.com',

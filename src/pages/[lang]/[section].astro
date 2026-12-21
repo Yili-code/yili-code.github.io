@@ -23,7 +23,7 @@ const contactUrl=new URL('/'+lang+'/connect/',Astro.site).href;
   {section==='about' && <div class="about-content">
     <section class="split-section" data-reveal>
       <h2>{t('Education','教育背景')}</h2>
-      <div><p>{localize(profile.school,lang)}</p><p>{t('I work on backend and product engineering, especially data ingestion, persistent state, and recovering from failed deliveries.','我在專案裡主要做後端與產品開發，常處理資料擷取、狀態保存，以及訊息傳送失敗時怎麼復原。')}</p></div>
+      <div><p>{localize(profile.school,lang)}</p><p class="education-years">{localize(profile.educationYears,lang)}</p><p>{t('I work on backend and product engineering, especially data ingestion, persistent state, and recovering from failed deliveries.','我在專案裡主要做後端與產品開發，常處理資料擷取、狀態保存，以及訊息傳送失敗時怎麼復原。')}</p></div>
     </section>
     <section class="split-section" data-reveal>
       <h2>{t('What I build','我的專案')}</h2>
