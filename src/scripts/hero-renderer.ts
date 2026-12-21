@@ -1,3 +1,4 @@
+const INTRO_DURATION = 4.5;
 const TAU = Math.PI * 2;
 const GOLD = '#ffd6a0';
 const PEARL = '#fff3d9';
@@ -38,6 +39,7 @@ export function createHeroRenderer(canvas: HTMLCanvasElement | OffscreenCanvas) 
   let active = false;
   let mobile = false;
   let targetRotation = 0;
+  let reduced = false;
   let shiftX = 0;
   let shiftY = 0;
   let rotation = 0;
@@ -47,13 +49,13 @@ export function createHeroRenderer(canvas: HTMLCanvasElement | OffscreenCanvas) 
   function draw(now: number) {
     if (!context) return;
     frame = 0;
-    const moving = active;
+    const moving = active && elapsed < INTRO_DURATION;
     if (moving && mobile && previousTime && now - previousTime < 30) {
       frame = requestAnimationFrame(draw);
       return;
     }
     if (moving) {
-      elapsed += previousTime ? Math.min(now - previousTime, 66) / 1000 : 0;
+      elapsed = Math.min(INTRO_DURATION, elapsed + (previousTime ? (now - previousTime) / 1000 : 0));
       shiftX += (targetX - shiftX) * 0.055;
       shiftY += (targetY - shiftY) * 0.055;
       rotation += (targetRotation - rotation) * 0.05;
@@ -169,7 +171,7 @@ export function createHeroRenderer(canvas: HTMLCanvasElement | OffscreenCanvas) 
     context.lineCap = 'butt';
     context.globalAlpha = 1;
 
-    if (moving) frame = requestAnimationFrame(draw);
+    if (moving && elapsed < INTRO_DURATION) frame = requestAnimationFrame(draw);
   }
 
 
@@ -178,6 +180,14 @@ export function createHeroRenderer(canvas: HTMLCanvasElement | OffscreenCanvas) 
       targetX = update.x;
       targetY = update.y;
       targetRotation = update.scroll;
+      if (active && !reduced && elapsed >= INTRO_DURATION && !frame) {
+        frame = requestAnimationFrame((now) => {
+          shiftX = targetX;
+          shiftY = targetY;
+          rotation = targetRotation;
+          draw(now);
+        });
+      }
       return;
     }
 
@@ -188,6 +198,7 @@ export function createHeroRenderer(canvas: HTMLCanvasElement | OffscreenCanvas) 
       context.setTransform(update.ratio, 0, 0, update.ratio, 0, 0);
     } else {
       active = update.active;
+      reduced = update.reduced;
       if (update.reduced) {
         shiftX = shiftY = rotation = targetX = targetY = targetRotation = elapsed = 0;
       }

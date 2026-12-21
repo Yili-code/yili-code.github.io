@@ -24,24 +24,19 @@ try {
   await page.waitForURL('**/en/');
   assert.equal(await page.locator('h1').textContent(),'Yili');
   const heroCanvas = page.locator('.hero-orbit');
-  const motionButton = page.getByRole('button',{name:'Pause animation'});
-  await motionButton.waitFor();
+  assert.equal(await page.locator('.hero-motion').count(),0);
+  assert.equal(await page.locator('footer a[href="mailto:yili.code@gmail.com"]').count(),1);
   await page.waitForFunction(()=>document.querySelector('.hero-orbit')?.width > 300);
-  await motionButton.focus();
-  await page.keyboard.press('Space');
-  assert.equal(await motionButton.getAttribute('aria-pressed'),'true');
-  // Allow a frame already submitted by the worker to reach the canvas.
-  await page.waitForTimeout(150);
-  const pausedFrame = await heroCanvas.evaluate(canvas=>canvas.toDataURL());
+  const openingFrame = await heroCanvas.evaluate(canvas=>canvas.toDataURL());
+  await page.waitForFunction(frame=>document.querySelector('.hero-orbit')?.toDataURL() !== frame,openingFrame);
+  await page.waitForTimeout(4700);
+  const settledFrame = await heroCanvas.evaluate(canvas=>canvas.toDataURL());
   await page.waitForTimeout(160);
-  assert.equal(await heroCanvas.evaluate(canvas=>canvas.toDataURL()),pausedFrame);
-  await page.keyboard.press('Space');
-  await page.waitForFunction(frame=>document.querySelector('.hero-orbit')?.toDataURL() !== frame,pausedFrame);
+  assert.equal(await heroCanvas.evaluate(canvas=>canvas.toDataURL()),settledFrame);
   await page.evaluate(()=>window.scrollTo(0,600));
   await page.waitForFunction(()=>Number.parseFloat(document.querySelector('.site-background').style.getPropertyValue('--background-scroll'))>0);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   assert.equal(await page.locator('.site-background').evaluate(node=>window.getComputedStyle(node).transform),'none');
-  await motionButton.waitFor({state:'hidden'});
   await page.waitForTimeout(150);
   const reducedFrame = await heroCanvas.evaluate(canvas=>canvas.toDataURL());
   await page.waitForTimeout(160);
@@ -86,7 +81,7 @@ try {
   for(const lang of ['en','zh-tw']) {
     await visit('/'+lang+'/achievements/');
     await page.waitForURL('**/'+lang+'/#achievements');
-    assert.equal(await page.locator('#achievements .achievement-item').count(),5);
+    assert.equal(await page.locator('#achievements .achievement-item').count(),4);
     assert.equal(await page.locator('#achievement-status').count(),0);
     assert.match(await page.locator('#achievements').innerText(),/CiteCheck/);
     assert.match(await page.locator('#achievements').innerText(),/HandoffLock/);

@@ -21,7 +21,7 @@ const sections=[
       <p class="eyebrow">{localize(categories.find(([name])=>name===project.category)!,lang)} · {localize(statuses.find(([name])=>name===project.status)!,lang)}</p>
       <h1>{project.name}</h1><p>{localize(project.summary,lang)}</p>
       <ul class="tags" aria-label={t('Technologies','使用技術')}>{project.tags.map(tag=><li>{tag}</li>)}</ul>
-      <div class="buttons"><a class="button primary" href={project.evidence ?? projectRepository(project)}>{project.evidence ? t('View pull request','查看 Pull Request') : t('View repository','查看儲存庫')} ↗</a>{project.demo && <a class="button secondary" href={project.demo}>{t('Open demo','開啟展示')} ↗</a>}</div>
+      <div class="buttons"><a class="button primary" href={project.evidence ?? projectRepository(project)}>{project.evidence ? t('View pull request','查看 Pull Request') : t('View repository','查看儲存庫')}</a>{project.demo && <a class="button secondary" href={project.demo}>{t('Open demo','開啟展示')}</a>}</div>
     </div>
     <div class="case-image">
       <img src={'/images/project-covers/'+project.slug+'.webp'} alt="" width="832" height="468" decoding="async" fetchpriority="high" />
@@ -43,7 +43,7 @@ const sections=[
         <li><b>{t('Match','媒合')}</b><span>{t('Questionnaire answers and eligibility rules','問卷回答與資格規則')}</span></li>
         <li><b>{t('Verify','確認')}</b><span>{t('Preliminary guidance and links to sources','初步引導與原始公告連結')}</span></li>
       </ol>
-      <a class="text-link" href={achievements[0].url}>{t('InnoServe 2026 · First place','2026 InnoServe · 教育開放資料組第一名')} ↗</a>
+      <a class="text-link" href={achievements[0].url}>{t('InnoServe 2026 · First place','2026 InnoServe · 教育開放資料組第一名')}</a>
     </aside>}
   </div>
 </article>

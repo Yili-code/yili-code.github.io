@@ -20,7 +20,7 @@ type Project = {
 export const projects: Project[] = [
   {
     slug: 'welfarebridge', name: 'WelfareBridge', category: 'Civic tech', status: 'Prototype', repo: 'WelfareBridge', tags: ['Next.js', 'FastAPI', 'Python'],
-    summary: ['Find relevant welfare benefits and trace eligibility back to official sources.', '查找可能適用的福利補助，並回到官方來源確認資格。'],
+    summary: ['Search welfare programs gathered from different agencies and verify eligibility against official sources.', '整合分散在各機關的福利補助，讓使用者在同一處查找，並回到官方來源確認資格。'],
     problem: ['Eligibility rules are spread across agencies, and people may not know what information they need before applying.', '資格規則分散在不同機關，申請者往往不清楚還需要準備哪些資訊。'],
     approach: ['The team combined search across collected official sources with a questionnaire and preliminary rules-based matching. Results preserve a path back to the source.', '團隊整合已收錄的官方資料、問卷與規則式初步媒合，讓使用者可以從結果回到原始公告。'],
     contribution: ['I built the initial profile and guidance flow with the team and later contributed questionnaire schemas, assistant search, and recommendation verification.', '我與團隊完成初版個人資料與引導流程，後續也提交了問卷資料結構、助理搜尋與推薦驗證相關改動。'],
@@ -127,15 +127,6 @@ export const projects: Project[] = [
     contribution: ['I worked on the team prototype and published its implementation, documentation, and reproducible demonstrations.', '我參與團隊原型開發，並公開實作、技術文件與可重現的示範。'],
     result: ['The Python prototype includes an offline walkthrough using synthetic data and simulated tool actions.', 'Python 原型提供離線示範，使用合成資料和模擬工具操作。'],
   },
-  {
-    slug: 'apache-airflow', name: 'Apache Airflow', category: 'Open source', status: 'Pull request', repo: 'apache/airflow',
-    evidence: 'https://github.com/apache/airflow/pull/77554', tags: ['React', 'TypeScript', 'Open source'],
-    summary: ['Proposed a fix to keep task instance notes synchronized after navigation.', '提出修正，讓 Apache Airflow 的任務執行個體備註在切換頁面後保持同步。'],
-    problem: ['The task instance note editor could display an outdated note after switching between task instances.', '在不同任務執行個體間切換時，備註編輯器可能顯示上一個項目的內容。'],
-    approach: ['Synchronize the editor with the task instance shown in the current view.', '讓編輯器內容與目前畫面所對應的任務執行個體同步更新。'],
-    contribution: ['I reviewed the AI-assisted UI fix and submitted Apache Airflow pull request #77554.', '我審閱 AI 協作產生的介面修正，並提交 Apache Airflow PR #77554。'],
-    result: ['The proposed change can be reviewed on GitHub. The pull request is open and has not been merged.', '可在 GitHub 查閱修改內容，該 Pull Request 仍開放審查、尚未合併。'],
-  },
 ];
 export const featuredProjects = projects.filter(({slug}) => ['welfarebridge', 'crypto-flash', 'roleweave', 'citechecker'].includes(slug));
 export const resumeProjects: { project: Project; bullets: Bilingual[] }[] = [
@@ -201,8 +192,3 @@ export const achievements: Achievement[] = [
   },
 ];
 export const selectedAchievements = achievements.filter(item => item.featuredName);
-export const airflow = {
-  title: ['Apache Airflow · Task instance notes', 'Apache Airflow · 任務執行個體備註'] as Bilingual,
-  summary: ['Opened a pull request to synchronize task instance notes after navigation in the Airflow interface. Review is ongoing.', '提交 Pull Request，讓 Airflow 介面在頁面切換後同步任務執行個體備註。目前仍在審查。'] as Bilingual,
-  url: 'https://github.com/apache/airflow/pull/77554',
-};

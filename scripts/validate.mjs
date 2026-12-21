@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { access } from 'node:fs/promises';
-import { achievements, airflow, categories, profile, projectRepository, projects, statuses } from '../src/data.ts';
+import { achievements, categories, profile, projectRepository, projects, statuses } from '../src/data.ts';
 
 function bilingual(value, field) {
   assert.equal(value.length, 2, field);
@@ -31,5 +31,4 @@ for (const item of achievements) {
 }
 for (const field of ['title','introduction','school']) bilingual(profile[field],field);
 https(profile.github);
-https(airflow.url);
 console.log('Validated bilingual content, project slugs, categories, status values, images and source URL schemes.');

@@ -12,7 +12,7 @@ const status=statuses.find(([value])=>value===project.status)!;
     </div>
     <div class="project-copy">
       <span class="project-meta">{localize(category,lang)} <span>·</span> {localize(status,lang)}</span>
-      <div class="card-title"><h3>{project.name}</h3><span aria-hidden="true">↗</span></div>
+      <div class="card-title"><h3>{project.name}</h3></div>
       <p>{localize(project.summary,lang)}</p>
       <ul class="tags" aria-label={lang==='en'?'Technologies':'使用技術'}>{project.tags.map(tag=><li>{tag}</li>)}</ul>
     </div>

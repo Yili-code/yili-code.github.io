@@ -4,9 +4,7 @@ export function mountHeroScene(stage: HTMLElement, canvas: HTMLCanvasElement) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = matchMedia('(max-width: 760px)');
   const finePointer = matchMedia('(pointer: fine)');
-  const motionButton = stage.querySelector<HTMLButtonElement>('.hero-motion');
   let visible = false;
-  let paused = false;
   let positionFrame = 0;
   let bounds = stage.getBoundingClientRect();
   let stageTop = bounds.top + scrollY;
@@ -15,11 +13,7 @@ export function mountHeroScene(stage: HTMLElement, canvas: HTMLCanvasElement) {
   let send: ((update: HeroUpdate) => void) | undefined;
 
   function refreshMotion() {
-    const active = visible && !document.hidden && !reducedMotion.matches && !paused;
-    if (motionButton) {
-      motionButton.hidden = !send || reducedMotion.matches;
-      motionButton.setAttribute('aria-pressed', String(paused));
-    }
+    const active = visible && !document.hidden && !reducedMotion.matches;
     send?.({ type: 'motion', active, reduced: reducedMotion.matches });
   }
 
@@ -71,7 +65,7 @@ export function mountHeroScene(stage: HTMLElement, canvas: HTMLCanvasElement) {
   }
 
   function queuePosition() {
-    if (!positionFrame && visible && !paused && !reducedMotion.matches) {
+    if (!positionFrame && visible && !reducedMotion.matches) {
       positionFrame = requestAnimationFrame(sendPosition);
     }
   }
@@ -90,11 +84,6 @@ export function mountHeroScene(stage: HTMLElement, canvas: HTMLCanvasElement) {
   }, { passive: true });
   stage.addEventListener('pointerleave', () => {
     targetX = targetY = 0;
-    queuePosition();
-  });
-  motionButton?.addEventListener('click', () => {
-    paused = !paused;
-    refreshMotion();
     queuePosition();
   });
   window.addEventListener('scroll', queuePosition, { passive: true });

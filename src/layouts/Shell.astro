@@ -54,7 +54,7 @@ const menu=[['',t('Home','首頁')],['projects',t('Projects','作品')],['achiev
     <div class="header-actions">
       <a class="language" href={url(other).pathname} lang={t('zh-TW','en')} hreflang={t('zh-TW','en')}>{t('中文','EN')}</a>
       <button class="icon-button" id="theme" aria-label={t('Toggle dark mode','切換深色模式')} aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.9 13.2A8.7 8.7 0 0 1 10.8 3.1a8.8 8.8 0 1 0 10.1 10.1Z"/></svg></button>
-      <a class="top-contact" href={'/'+lang+'/connect/'}>{t('Connect','聯絡')} <span aria-hidden="true">↗</span></a>
+      <a class="top-contact" href={'/'+lang+'/connect/'}>{t('Connect','聯絡')}</a>
       <button id="menu-toggle" class="icon-button menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label={t('Toggle navigation','切換導覽')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
@@ -63,9 +63,9 @@ const menu=[['',t('Home','首頁')],['projects',t('Projects','作品')],['achiev
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <a class="wordmark" href={'/'+lang+'/'}>Yili</a>
-    <span>© {new Date().getUTCFullYear()} Yili</span>
-    <a href={profile.github}>GitHub ↗</a>
-    <a href={'/'+lang+'/connect/'}>{t('Connect','聯絡')} ↗</a>
+    <a class="footer-email" href={'mailto:'+profile.email}>{profile.email}</a>
+    <a href={profile.github}>GitHub</a>
+    <a href={'/'+lang+'/connect/'}>{t('Connect','聯絡')}</a>
   </div>
 </footer>
 <script>
