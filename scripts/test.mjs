@@ -23,10 +23,29 @@ try {
   await visit('/');
   await page.waitForURL('**/en/');
   assert.equal(await page.locator('h1').textContent(),'Yili');
+  const heroCanvas = page.locator('.hero-orbit');
+  const motionButton = page.getByRole('button',{name:'Pause animation'});
+  await motionButton.waitFor();
+  await page.waitForFunction(()=>document.querySelector('.hero-orbit')?.width > 300);
+  await motionButton.focus();
+  await page.keyboard.press('Space');
+  assert.equal(await motionButton.getAttribute('aria-pressed'),'true');
+  // Allow a frame already submitted by the worker to reach the canvas.
+  await page.waitForTimeout(150);
+  const pausedFrame = await heroCanvas.evaluate(canvas=>canvas.toDataURL());
+  await page.waitForTimeout(160);
+  assert.equal(await heroCanvas.evaluate(canvas=>canvas.toDataURL()),pausedFrame);
+  await page.keyboard.press('Space');
+  await page.waitForFunction(frame=>document.querySelector('.hero-orbit')?.toDataURL() !== frame,pausedFrame);
   await page.evaluate(()=>window.scrollTo(0,600));
   await page.waitForFunction(()=>Number.parseFloat(document.querySelector('.site-background').style.getPropertyValue('--background-scroll'))>0);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   assert.equal(await page.locator('.site-background').evaluate(node=>window.getComputedStyle(node).transform),'none');
+  await motionButton.waitFor({state:'hidden'});
+  await page.waitForTimeout(150);
+  const reducedFrame = await heroCanvas.evaluate(canvas=>canvas.toDataURL());
+  await page.waitForTimeout(160);
+  assert.equal(await heroCanvas.evaluate(canvas=>canvas.toDataURL()),reducedFrame);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.evaluate(()=>window.scrollTo(0,0));
   await visit('/en/projects/welfarebridge/');
@@ -84,7 +103,7 @@ try {
   await page.locator('#theme').click();
   for(const width of [320,360,390,768,1024,1280,1440,1920]) {
     await page.setViewportSize({width,height:900});
-    for(const route of ['/en/','/zh-tw/','/en/projects/','/zh-tw/connect/']) {
+    for(const route of ['/en/','/zh-tw/','/en/projects/','/zh-tw/projects/handofflock/','/zh-tw/connect/']) {
       await visit(route);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth), route+' overflow at '+width);
     }

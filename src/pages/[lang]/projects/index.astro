@@ -9,8 +9,8 @@ const title=t('Projects','作品集');
 const description=t('Case studies in AI products, backend automation, and practical tools.','AI 產品、後端自動化與實用工具的專案案例。');
 ---
 <Shell {lang} {title} {description} path="projects">
-<section class="wrap page-content">
+<section class="wrap page-content project-catalog">
   <div class="page-heading"><h1>{title}</h1><p>{description}</p></div>
-  <div class="project-grid">{projects.map(project=><ProjectCard {project} {lang}/>)}</div>
+  <div class="project-grid project-grid--catalog">{projects.map((project,index)=><ProjectCard {project} {lang} eager={index < 3}/>)}</div>
 </section>
 </Shell>

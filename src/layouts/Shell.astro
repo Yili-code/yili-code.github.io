@@ -2,8 +2,8 @@
 import '@fontsource-variable/inter';
 import '../styles.css';
 import { localize, profile, type Language } from '../data';
-interface Props { lang: Language; title: string; description: string; path?: string; noindex?: boolean }
-const {lang,title,description,path='',noindex=false}=Astro.props;
+interface Props { lang: Language; title: string; description: string; path?: string; noindex?: boolean; cinematic?: boolean }
+const {lang,title,description,path='',noindex=false,cinematic=false}=Astro.props;
 const t=(en:string,zh:string)=>localize([en,zh],lang);
 const other=lang==='en'?'zh-tw':'en';
 const site=Astro.site!;
@@ -42,7 +42,7 @@ const menu=[['',t('Home','首頁')],['projects',t('Projects','作品')],['achiev
   } catch {}
 </script>
 </head>
-<body>
+<body class:list={{ 'cinematic-home': cinematic }}>
 <div class="site-background" aria-hidden="true"></div>
 <a class="skip" href="#main">{t('Skip to content','跳至主要內容')}</a>
 <header class="site-header">

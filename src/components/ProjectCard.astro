@@ -1,15 +1,15 @@
 ---
 import { categories, statuses, localize, type Language, type projects } from '../data';
-interface Props { project: typeof projects[number]; lang: Language }
-const {project,lang}=Astro.props;
+interface Props { project: typeof projects[number]; lang: Language; eager?: boolean }
+const {project,lang,eager=false}=Astro.props;
 const category=categories.find(([value])=>value===project.category)!;
 const status=statuses.find(([value])=>value===project.status)!;
 ---
 <article class="project-card">
   <a class="project-link" href={'/'+lang+'/projects/'+project.slug+'/'} aria-label={project.name}>
-    {project.image && <div class:list={['project-visual',project.slug]}>
-      <img src={'/images/'+project.image} alt={localize(project.alt!,lang)} loading="lazy" decoding="async" />
-    </div>}
+    <div class="project-visual">
+      <img src={'/images/project-covers/'+project.slug+'.webp'} alt="" width="832" height="468" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    </div>
     <div class="project-copy">
       <span class="project-meta">{localize(category,lang)} <span>·</span> {localize(status,lang)}</span>
       <div class="card-title"><h3>{project.name}</h3><span aria-hidden="true">↗</span></div>
