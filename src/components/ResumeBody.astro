@@ -1,5 +1,5 @@
 ---
-import { localize, profile, projectRepository, resumeProjects, resumeSkills, selectedAchievements, type Language } from '../data';
+import { competitionSetbacks, localize, profile, projectRepository, resumeProjects, resumeSkills, selectedAchievements, type Language } from '../data';
 interface Props { lang: Language }
 const {lang}=Astro.props;
 const t=(en:string,zh:string)=>localize([en,zh],lang);
@@ -25,7 +25,16 @@ const t=(en:string,zh:string)=>localize([en,zh],lang);
     <ul class="resume-achievements">
       {selectedAchievements.map(item=><li>
         <strong>{item.url ? <a href={item.url}>{localize(item.name,lang)}</a> : localize(item.name,lang)}</strong>
-        <span>{localize(item.status,lang)}{item.status[0]==='Finalist' && t(' · Final round pending',' · 尚未出賽')}</span>
+        <span>{localize(item.status,lang)}{item.status[0]==='Finalist' && t(' · Final round upcoming',' · 決賽待進行')}</span>
+      </li>)}
+    </ul>
+  </section>
+  <section>
+    <h2>{t('Competition setbacks','競賽挫折')}</h2>
+    <ul class="resume-achievements">
+      {competitionSetbacks.map(item=><li>
+        <strong><a href={'/'+lang+'/projects/'+item.slug+'/'}>{localize(item.name,lang)}</a></strong>
+        <span>{localize(item.status,lang)}</span>
       </li>)}
     </ul>
   </section>

@@ -9,11 +9,12 @@ export const profile = {
   introduction: ['I build AI products around real workflows, with a focus on reliable software and practical tools people can use.', '我從實際使用流程出發，打造可靠、好用的 AI 產品與軟體工具。'] as Bilingual,
   school: ['National Taiwan Ocean University · Computer Science and Engineering', '國立臺灣海洋大學 · 資訊工程學系'] as Bilingual,
   github: 'https://github.com/Yili-code',
+  linkedin: 'https://www.linkedin.com/in/%E5%BC%B5%E5%A3%B9%E7%90%86/',
   email: 'yili.code@gmail.com',
 };
 
 type Project = {
-  slug: string; name: string; category: 'Civic tech' | 'Automation' | 'Productivity' | 'Optimization' | 'Open source'; status: 'Prototype' | 'Self-hosted' | 'Live demo' | 'Runnable' | 'Pull request';
+  slug: string; name: string; category: 'Civic tech' | 'Automation' | 'Productivity' | 'Optimization' | 'Open source'; status: 'Prototype' | 'Self-hosted' | 'Live demo' | 'Runnable' | 'Pull request' | 'Discontinued';
   repo: string; evidence?: string; demo?: string; tags: string[];
   summary: Bilingual; problem: Bilingual; approach: Bilingual; contribution: Bilingual; result: Bilingual;
 };
@@ -65,10 +66,10 @@ export const projects: Project[] = [
     problem: ['A citation can point to a real judgment while quoting it incorrectly or attributing the wrong view to the court.', '即使引用的裁判確實存在，書狀仍可能引錯原文，或把其他當事人的主張誤當成法院見解。'],
     approach: ['Look up citation identifiers, compare quoted passages with original text, and return source excerpts and links for human review.', '查找引文的字號與條號、比對原始段落，並附上來源原文與連結供人工查核。'],
     contribution: ['I took part in the NextWave team entry for a legal-brief citation checker. The linked public repository documents the project implementation.', '我參與 NextWave 法創黑客松的書狀引用查證團隊作品。連結中的公開儲存庫記載專案實作。'],
-    result: ['The team qualified for the 2026 NextWave AI Legal Hackathon finals and has yet to compete in the final round.', '團隊作品已入圍 2026 NextWave AI 法創黑客松決賽，目前尚未參加決賽。'],
+    result: ['The team qualified for the upcoming final round of the 2026 NextWave AI Legal Hackathon.', '團隊作品已入圍 2026 NextWave AI 法創黑客松，決賽待進行。'],
   },
   {
-    slug: 'chronos', name: 'Chronos', category: 'Productivity', status: 'Self-hosted', repo: 'Chronos', tags: ['Python', 'Gemini', 'Telegram', 'SQLite'],
+    slug: 'chronos', name: 'Chronos', category: 'Productivity', status: 'Discontinued', repo: 'Chronos', tags: ['Python', 'Gemini', 'Telegram', 'SQLite'],
     summary: ['Capture tasks in plain Chinese or English and manage due dates from Telegram.', '用自然語言把中英文訊息轉成待辦，並在 Telegram 中管理期限。'],
     problem: ['When a reminder arrives in chat, moving it into a separate task list takes time and can lose context.', '提醒從聊天中出現時，把它轉錄到另一套待辦工具既費工，也容易漏掉脈絡。'],
     approach: ['Use natural-language parsing to capture or edit tasks, with explicit Telegram commands for common actions and a scheduled digest for unfinished items.', '用自然語言新增或編輯待辦，搭配 Telegram 指令處理常見操作，並定時彙整未完成項目。'],
@@ -91,24 +92,6 @@ export const projects: Project[] = [
     approach: ['Collect RSS metadata, filter recent duplicate topics, and use Gemini to select and explain one story in a 60–90-word brief.', '擷取 RSS 中繼資料、排除近期重複題材，透過 Gemini 選出一則並整理成 60–90 個英文字的短報。'],
     contribution: ['I published the Python automation and its scheduled GitHub Actions workflow for a configured Telegram chat.', '我公開了 Python 自動化與 GitHub Actions 排程，讓簡報可發送到設定好的 Telegram 聊天室。'],
     result: ['The repository documents the pipeline, setup and output format for a single configured chat.', '儲存庫記錄了單一聊天室的處理流程、設定方式與輸出格式。'],
-  },
-  {
-    slug: 'packmom', name: 'PackMom', category: 'Productivity', status: 'Live demo', repo: 'PackMom',
-    demo: 'https://yili-code.github.io/PackMom/', tags: ['PWA', 'Service Worker', 'Browser storage'],
-    summary: ['Keep reusable travel packing checklists available offline.', '使用可重複套用的旅行打包清單，離線也能繼續勾選。'],
-    problem: ['Packing lists are easy to forget, and recreating the same categories for every trip takes time.', '出門時容易漏帶東西，每次旅行重新整理相同的物品分類也很花時間。'],
-    approach: ['Keep trip templates and checklist state in the browser, with an installable PWA and offline support after the first load.', '把旅程模板與清單狀態保存在瀏覽器，提供可安裝的 PWA，首次載入後也能離線使用。'],
-    contribution: ['I built the checklist for family trips and published it as a standalone web app.', '我先為家庭旅行製作這套清單，再將它公開為獨立網頁應用。'],
-    result: ['The public app works without accounts or a backend. Checklist data remains in the browser where it was created.', '公開版本不需註冊或後端服務，清單資料留在建立它的瀏覽器中。'],
-  },
-  {
-    slug: 'dynamic-clock', name: 'Dynamic Clock', category: 'Productivity', status: 'Runnable', repo: 'Dynamic-Clock',
-    tags: ['Electron', 'JavaScript', 'Desktop'],
-    summary: ['A transparent desktop clock with local time and UTC display.', '可在本地時間與 UTC 之間切換的透明桌面時鐘。'],
-    problem: ['A small always-visible clock is useful when working across time zones without opening a separate dashboard.', '跨時區工作時，需要一個隨時可見、能快速確認時間的小工具。'],
-    approach: ['Use a draggable transparent Electron window with 12- or 24-hour modes and locally saved preferences.', '以可拖曳的透明 Electron 視窗呈現時間，支援 12 或 24 小時制並在本機保存偏好。'],
-    contribution: ['I published the Electron app with local and UTC modes and resynchronization when the hidden window returns.', '我公開了 Electron 應用，支援本地時間與 UTC，視窗重新顯示時也會同步時間。'],
-    result: ['The repository provides instructions for running the desktop widget on Windows, macOS, and Linux.', '儲存庫提供在 Windows、macOS 與 Linux 上執行桌面小工具的說明。'],
   },
   {
     slug: 'kairos', name: 'Kairos', category: 'Automation', status: 'Prototype', repo: 'Kairos', tags: ['Python', 'Telegram', 'Threads API'],
@@ -161,7 +144,7 @@ export const categories = [
   ['Civic tech', '公民科技'], ['Automation', '自動化'], ['Productivity', '生產力'], ['Optimization', '最佳化'], ['Open source', '開源貢獻'],
 ] as const;
 export const statuses = [
-  ['Prototype', '原型'], ['Self-hosted', '自行部署'], ['Live demo', '線上展示'], ['Runnable', '可執行'], ['Pull request', '已提交 PR'],
+  ['Prototype', '原型'], ['Self-hosted', '自行部署'], ['Live demo', '線上展示'], ['Runnable', '可執行'], ['Discontinued', '已停止開發'], ['Pull request', '已提交 PR'],
 ] as const;
 export type Achievement = { name: Bilingual; status: Bilingual; description: Bilingual; url?: string; featuredName?: string; projectSlug?: string };
 export const achievements: Achievement[] = [
@@ -176,7 +159,7 @@ export const achievements: Achievement[] = [
     featuredName: 'CiteCheck',
     name: ['2026 NextWave AI Legal Hackathon · CiteCheck', '2026 NextWave AI 法創黑客松 · 法現問題（CiteCheck）'],
     status: ['Finalist', '決賽入圍'],
-    description: ['The team qualified for the finals with its legal-brief citation checker. The team has yet to compete in the final round.', '團隊以 AI 書狀引用查證系統入圍決賽，目前尚未參加決賽。'],
+    description: ['The team’s legal citation checker qualified for the upcoming final round.', '團隊以 AI 書狀引用查證系統入圍，決賽待進行。'],
   },
   {
     featuredName: 'HandoffLock',
@@ -186,9 +169,43 @@ export const achievements: Achievement[] = [
     description: ['Honorable Mention in the Information and Electrical Engineering category at National University of Tainan.', '於國立臺南大學舉辦的競賽中獲得資電領域組佳作。'],
   },
   {
+    featuredName: 'AI Enterprise Innovation Bootcamp',
+    name: ['2026 AI Enterprise Innovation Bootcamp', '2026 AI 企業創新實戰營'],
+    status: ['Special Award', '特別獎'],
+    description: ['Received a Special Award at the bootcamp.', '於實戰營獲得特別獎。'],
+  },
+  {
     name: ['2026 NextWave AI Legal Hackathon · PreHire Evidence', '2026 NextWave AI 法創黑客松 · PreHire Evidence'],
     status: ['Participant', '參賽'],
     description: ['Our PreHire Evidence entry took part in the preliminary round.', '團隊以 PreHire Evidence 作品參加初賽。'],
   },
 ];
 export const selectedAchievements = achievements.filter(item => item.featuredName);
+
+
+export const competitionSetbacks = [
+  {
+    slug: 'roleweave',
+    name: ['2026 Three Acts of Goodness AI Innovation Competition · RoleWeave', '2026 三好 AI 創新應用競賽 · RoleWeave'],
+    status: ['Not selected', '落選'],
+    description: ['I submitted a volunteer scheduling prototype that adjusts assignments when a volunteer drops out.', '我以志工排班原型參賽，示範志工臨時退出時如何重新安排分工。'],
+  },
+  {
+    slug: 'cleargraph',
+    name: ['Dev3pack Global Hackathon 2026 · ClearGraph', '2026 Dev3pack Global Hackathon · ClearGraph'],
+    status: ['Not selected', '落選'],
+    description: ['I submitted a prototype that proposes shared-debt settlements within each participant’s payment budget.', '我以團體債務結算原型參賽，示範如何在各人的付款預算內提出結算方案。'],
+  },
+] as const;
+
+
+export const communityParticipation = [
+  {
+    name: ['2026 AI Enterprise Innovation Bootcamp', '2026 AI 企業創新實戰營'],
+    description: ['I attended the November 22 bootcamp and submitted a proposal that advanced to the second round.', '參加 11 月 22 日的企業創新實戰營，完成提案並入圍複選。'],
+  },
+  {
+    name: ['Dev3pack Global Hackathon · October 2026', 'Dev3pack 全球黑客松 · 2026 年 10 月'],
+    description: ['I built ClearGraph, an interactive prototype for splitting group debts when each participant has a different payment budget.', '以 ClearGraph 參賽，製作可操作的結算原型，探索團員付款預算不同時如何清償團體債務。'],
+  },
+] as const;

@@ -81,7 +81,7 @@ try {
   for(const lang of ['en','zh-tw']) {
     await visit('/'+lang+'/achievements/');
     await page.waitForURL('**/'+lang+'/#achievements');
-    assert.equal(await page.locator('#achievements .achievement-item').count(),4);
+    assert.equal(await page.locator('#achievements .achievement-item').count(),7);
     assert.equal(await page.locator('#achievement-status').count(),0);
     assert.match(await page.locator('#achievements').innerText(),/CiteCheck/);
     assert.match(await page.locator('#achievements').innerText(),/HandoffLock/);
